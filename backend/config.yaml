@@ -1,0 +1,78 @@
+# ============================================================
+# Niuke.com Scraper Configuration
+# ============================================================
+
+# What to collect (pre-filter before AI)
+filters:
+  required_keywords:
+    - "算法"
+    - "算法工程师"
+    - "AI"
+    - "大模型"
+    - "Agent"
+    - "RAG"
+    - "LLM"
+    - "RLHF"
+    - "机器学习"
+    - "深度学习"
+    - "推荐"
+    - "面经"
+    - "面试"
+  blocked_keywords:
+    - "实习"       # uncomment to exclude internships
+    - "外包"
+  # Only collect for these companies (empty = all)
+  target_companies: []
+
+# Scraping settings
+scraper:
+  rate_limit_seconds: 2.0      # delay between requests (be polite!)
+  max_retries: 3               # retry failed requests
+  retry_delay_seconds: 5       # wait before retry
+  request_timeout: 30           # seconds before timeout
+  max_pages_per_source: 20     # safety cap on pagination
+  user_agent: "niuke-scraper/1.0 (research-bot; contact@example.com)"
+
+# Pages to scrape
+targets:
+  jd_list_url: "https://www.nowcoder.com/jobs/social"
+  experience_list_url: "https://www.nowcoder.com/interface/"
+  jd_search_url: "https://www.nowcoder.com/search?query=算法工程师&type=job"
+
+# Storage
+storage:
+  provider: "sqlite"            # sqlite | notion | json
+  sqlite_path: "data/niuke.db"
+  json_output_path: "data/scraped_data.json"
+  deduplicate_by: "url"        # field used for deduplication
+
+# Feedback learning
+feedback:
+  positive_statuses: ["Saved", "Reviewed"]
+  negative_statuses: ["Skip", "Expired"]
+
+# AI settings (optional — Gemini for enrichment)
+ai:
+  enabled: false               # set to true to enable AI enrichment
+  model: "gemini-2.5-flash"
+  min_score: 0
+  rate_limit_seconds: 7
+  batch_size: 5
+
+# Daily Question (每日一题) settings
+daily_question:
+  enabled: true
+  categories: ["算法", "机器学习", "深度学习", "系统设计", "语言基础", "数学基础"]
+  difficulty_distribution:
+    简单: 0.2
+    中等: 0.5
+    困难: 0.3
+  prefer_recent_topics: true
+  history_file: "data/question_history.json"
+  question_bank_path: "data/question_bank.json"
+
+# Logging
+logging:
+  level: "INFO"                # DEBUG | INFO | WARNING | ERROR
+  file: "data/scraper.log"
+  console: true
