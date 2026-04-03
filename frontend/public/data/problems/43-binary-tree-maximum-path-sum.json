@@ -1,0 +1,40 @@
+{
+  "id": 43,
+  "title": "Binary Tree Maximum Path Sum",
+  "titleZh": "二叉树中的最大路径和",
+  "slug": "binary-tree-maximum-path-sum",
+  "difficulty": "Hard",
+  "topics": ["树", "递归"],
+  "description": "## 二叉树中的最大路径和\n\n二叉树中的**路径**被定义为一条节点序列，序列中每对相邻节点之间都存在一条边。同一个节点在一条路径序列中**至多出现一次**。该路径**至少包含一个**节点，且不一定经过根节点。\n\n**路径和**是路径中各节点值的总和。\n\n给你一个二叉树的根节点 `root`，返回其**最大路径和**。\n\n**示例 1：**\n```\n输入：root = [1,2,3]\n输出：6\n解释：最优路径是 2 -> 1 -> 3，路径和为 2 + 1 + 3 = 6。\n```\n\n**示例 2：**\n```\n输入：root = [-10,9,20,-1,-1,15,7]\n输出：42\n解释：最优路径是 15 -> 20 -> 7，路径和为 15 + 20 + 7 = 42。\n```\n\n**提示：**\n- 树中节点数目范围是 `[1, 3 * 10^4]`\n- `-1000 <= Node.val <= 1000`",
+  "inputFormat": "一行空格分隔的整数，表示二叉树的层序遍历，-1 表示 null 节点。",
+  "outputFormat": "输出一个整数，表示最大路径和。",
+  "examples": [
+    {
+      "input": "1 2 3",
+      "output": "6",
+      "explanation": "最优路径 2->1->3，路径和为 6。"
+    },
+    {
+      "input": "-10 9 20 -1 -1 15 7",
+      "output": "42",
+      "explanation": "最优路径 15->20->7，路径和为 42。"
+    }
+  ],
+  "testCases": [
+    { "input": "1 2 3", "output": "6" },
+    { "input": "-10 9 20 -1 -1 15 7", "output": "42" },
+    { "input": "-3", "output": "-3" },
+    { "input": "1 -2 3", "output": "4" },
+    { "input": "2 -1 -2", "output": "2" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "对于每个节点，计算经过该节点的最大路径和。",
+    "递归返回以该节点为端点的最大单侧路径和（不能同时选左右）。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    max_sum = float('-inf')\n    \n    def dfs(node):\n        nonlocal max_sum\n        if not node:\n            return 0\n        left = max(0, dfs(node.left))\n        right = max(0, dfs(node.right))\n        max_sum = max(max_sum, node.val + left + right)\n        return node.val + max(left, right)\n    \n    dfs(root)\n    print(max_sum)\n\nsolve()"
+}

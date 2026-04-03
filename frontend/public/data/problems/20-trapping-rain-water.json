@@ -1,0 +1,41 @@
+{
+  "id": 20,
+  "title": "Trapping Rain Water",
+  "titleZh": "接雨水",
+  "slug": "trapping-rain-water",
+  "difficulty": "Hard",
+  "topics": ["数组", "双指针", "动态规划", "栈", "单调栈"],
+  "description": "## 接雨水\n\n给定 `n` 个非负整数表示每个宽度为 1 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。",
+  "inputFormat": "第一行包含一个整数 n，表示数组长度。\n第二行包含 n 个非负整数，表示高度数组 height。",
+  "outputFormat": "输出一个整数，表示能接的雨水总量。",
+  "examples": [
+    {
+      "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+      "output": "6",
+      "explanation": "上面是由数组 [0,1,0,2,1,0,1,3,2,1,2,1] 表示的高度图，在这种情况下，可以接 6 个单位的雨水。"
+    },
+    {
+      "input": "6\n4 2 0 3 2 5",
+      "output": "9",
+      "explanation": "可以接 9 个单位的雨水。"
+    }
+  ],
+  "testCases": [
+    { "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1", "output": "6" },
+    { "input": "6\n4 2 0 3 2 5", "output": "9" },
+    { "input": "1\n5", "output": "0" },
+    { "input": "3\n3 0 3", "output": "3" },
+    { "input": "5\n0 0 0 0 0", "output": "0" },
+    { "input": "5\n5 4 3 2 1", "output": "0" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    height = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    # 输出能接的雨水总量\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "对于每个位置，能接的雨水等于 min(左边最高, 右边最高) - 当前高度。",
+    "使用双指针从两端向中间移动可以做到 O(1) 空间。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    height = list(map(int, input().split()))\n    if n < 3:\n        print(0)\n        return\n    left, right = 0, n - 1\n    left_max = right_max = 0\n    ans = 0\n    while left < right:\n        if height[left] < height[right]:\n            if height[left] >= left_max:\n                left_max = height[left]\n            else:\n                ans += left_max - height[left]\n            left += 1\n        else:\n            if height[right] >= right_max:\n                right_max = height[right]\n            else:\n                ans += right_max - height[right]\n            right -= 1\n    print(ans)\n\nsolve()"
+}

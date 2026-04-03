@@ -1,0 +1,41 @@
+{
+  "id": 88,
+  "title": "Search a 2D Matrix",
+  "titleZh": "搜索二维矩阵",
+  "slug": "search-a-2d-matrix",
+  "difficulty": "Medium",
+  "topics": ["数组", "二分查找"],
+  "description": "## 搜索二维矩阵\n\n给你一个满足下述两条属性的 `m x n` 整数矩阵：\n\n- 每行中的整数从左到右按非递减顺序排列。\n- 每行的第一个整数大于前一行的最后一个整数。\n\n给你一个整数 `target`，如果 `target` 在矩阵中，返回 `true`；否则，返回 `false`。",
+  "inputFormat": "第一行包含三个整数 m、n 和 target。\n接下来 m 行，每行包含 n 个整数，表示矩阵的元素。",
+  "outputFormat": "如果 target 在矩阵中输出 true，否则输出 false。",
+  "examples": [
+    {
+      "input": "3 4 3\n1 3 5 7\n10 11 16 20\n23 30 34 60",
+      "output": "true",
+      "explanation": "3 在矩阵中的位置为 (0, 1)。"
+    },
+    {
+      "input": "3 4 13\n1 3 5 7\n10 11 16 20\n23 30 34 60",
+      "output": "false",
+      "explanation": "13 不在矩阵中。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 4 3\n1 3 5 7\n10 11 16 20\n23 30 34 60", "output": "true" },
+    { "input": "3 4 13\n1 3 5 7\n10 11 16 20\n23 30 34 60", "output": "false" },
+    { "input": "1 1 1\n1", "output": "true" },
+    { "input": "1 1 2\n1", "output": "false" },
+    { "input": "2 3 8\n1 3 5\n7 8 9", "output": "true" },
+    { "input": "3 3 60\n1 2 3\n4 5 6\n7 8 9", "output": "false" }
+  ],
+  "template": "import sys\n\ndef solve():\n    m, n, target = map(int, input().split())\n    matrix = []\n    for i in range(m):\n        row = list(map(int, input().split()))\n        matrix.append(row)\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以将二维矩阵看作一个有序的一维数组进行二分查找。",
+    "一维下标 mid 对应二维坐标 (mid // n, mid % n)。"
+  ],
+  "solutionCode": "def solve():\n    m, n, target = map(int, input().split())\n    matrix = []\n    for i in range(m):\n        row = list(map(int, input().split()))\n        matrix.append(row)\n    lo, hi = 0, m * n - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        val = matrix[mid // n][mid % n]\n        if val == target:\n            print('true')\n            return\n        elif val < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    print('false')\n\nsolve()"
+}

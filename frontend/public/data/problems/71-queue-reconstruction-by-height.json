@@ -1,0 +1,36 @@
+{
+  "id": 71,
+  "title": "Queue Reconstruction by Height",
+  "titleZh": "根据身高重建队列",
+  "slug": "queue-reconstruction-by-height",
+  "difficulty": "Medium",
+  "topics": ["数组", "贪心", "排序"],
+  "description": "## 根据身高重建队列\n\n假设有打乱顺序的一群人站成一个队列，数组 `people` 表示队列中一些人的属性（不一定按顺序）。每个 `people[i] = [hi, ki]` 表示第 `i` 个人的身高为 `hi`，前面**正好有** `ki` 个身高大于或等于 `hi` 的人。\n\n请你重新构造并返回输入数组 `people` 所表示的队列。返回的队列应该格式化为数组 `queue`，其中 `queue[j] = [hj, kj]` 是队列中第 `j` 个人的属性（`queue[0]` 是排在队列前面的人）。\n\n**示例 1：**\n- 输入：people = [[7,0],[4,4],[7,1],[5,0],[6,1],[5,2]]\n- 输出：[[5,0],[7,0],[5,2],[6,1],[4,4],[7,1]]\n\n**示例 2：**\n- 输入：people = [[6,0],[5,0],[4,0],[3,2],[2,2],[1,4]]\n- 输出：[[4,0],[5,0],[2,2],[3,2],[1,4],[6,0]]\n\n**提示：**\n- 1 <= people.length <= 2000\n- 0 <= hi <= 10^6\n- 0 <= ki < people.length",
+  "inputFormat": "第一行一个整数 n，表示人数。\n接下来 n 行，每行两个整数 h k，表示一个人的身高和前面比他高或等高的人数。",
+  "outputFormat": "输出 n 行，每行两个整数 h k，表示重建后队列中每个人的属性。",
+  "examples": [
+    {
+      "input": "6\n7 0\n4 4\n7 1\n5 0\n6 1\n5 2",
+      "output": "5 0\n7 0\n5 2\n6 1\n4 4\n7 1",
+      "explanation": "按身高降序排列后依次插入到 k 位置。"
+    }
+  ],
+  "testCases": [
+    { "input": "6\n7 0\n4 4\n7 1\n5 0\n6 1\n5 2", "output": "5 0\n7 0\n5 2\n6 1\n4 4\n7 1" },
+    { "input": "6\n6 0\n5 0\n4 0\n3 2\n2 2\n1 4", "output": "4 0\n5 0\n2 2\n3 2\n1 4\n6 0" },
+    { "input": "1\n5 0", "output": "5 0" },
+    { "input": "3\n3 0\n2 1\n1 2", "output": "3 0\n2 1\n1 2" },
+    { "input": "4\n7 0\n7 1\n6 0\n6 1", "output": "6 0\n6 1\n7 0\n7 1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    people = []\n    for _ in range(n):\n        h, k = map(int, input().split())\n        people.append([h, k])\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "先按身高降序排列，身高相同的按 k 升序排列。",
+    "然后依次将每个人插入到结果数组的第 k 个位置。",
+    "因为先插入的是高个子，后面插入矮个子不会影响已插入的高个子的 k 值。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    n = int(input())\n    people = []\n    for _ in range(n):\n        h, k = map(int, input().split())\n        people.append([h, k])\n    people.sort(key=lambda x: (-x[0], x[1]))\n    result = []\n    for p in people:\n        result.insert(p[1], p)\n    for p in result:\n        print(p[0], p[1])\n\nsolve()"
+}

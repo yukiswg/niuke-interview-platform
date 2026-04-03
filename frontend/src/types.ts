@@ -8,35 +8,47 @@ export interface Question {
   isBigCompany: boolean
 }
 
+export interface ExperienceQuestion {
+  question: string
+  question_type: string
+  frequency: number
+  difficulty: string | null
+}
+
 export interface PremiumQuestion {
   id: string
   question: string
   category: string
-  subcategory: string
   difficulty: string
   frequencyScore: number
-  companies: string[]
-  answer: string
+  sourceCompanies: string[]
+  detailedAnswer: string
   keyPoints: string[]
-  followUps: string[]
   codeExample: string
+  followUpQuestions: string[]
   tips: string
   relatedTopics: string[]
 }
 
 export interface Experience {
   id: string
+  url: string
   title: string
   company: string
   position: string
+  author: string
+  interviewDate: string
   result: string
   difficulty: string
+  difficultyScore: number | null
   rounds: number
-  questions: string[]
+  content: string
+  questions: ExperienceQuestion[]
   summary: string
+  tags: string[]
   views: number
   likes: number
-  date: string
+  scrapedAt: string
 }
 
 export interface LeetCodeProblem {
@@ -49,14 +61,67 @@ export interface LeetCodeProblem {
 }
 
 export interface Stats {
-  totalQuestions: number
-  totalPremium: number
-  totalExperiences: number
-  totalLeetCode: number
-  tagDistribution: Record<string, number>
-  companyDistribution: Record<string, number>
-  typeDistribution: Record<string, number>
-  categories: string[]
+  lastUpdated: string
+  experiences: {
+    total: number
+    totalQuestions: number
+    avgDifficultyScore: number
+    byCompany: Record<string, number>
+    byDifficulty: Record<string, number>
+    byResult: Record<string, number>
+    byPosition: Record<string, number>
+    topTags: Record<string, number>
+    byQuestionType: Record<string, number>
+  }
+  premium: {
+    total: number
+    categories: string[]
+    byCategory: Record<string, number>
+    byDifficulty: Record<string, number>
+  }
 }
 
-export type TabId = 'dashboard' | 'questions' | 'premium' | 'experience' | 'leetcode' | 'guide'
+export type TabId = 'dashboard' | 'questions' | 'premium' | 'experience' | 'companymap' | 'leetcode' | 'guide' | 'knowledge'
+
+export interface ACMProblem {
+  id: number
+  title: string
+  titleZh: string
+  slug: string
+  difficulty: 'Easy' | 'Medium' | 'Hard'
+  topics: string[]
+  description: string
+  inputFormat: string
+  outputFormat: string
+  examples: { input: string; output: string; explanation?: string }[]
+  testCases: { input: string; output: string }[]
+  template: string
+  judge: {
+    timeLimit: number
+    orderMatters: boolean
+    floatTolerance?: number
+    multipleAnswers?: boolean
+  }
+  hints: string[]
+  solutionCode: string
+}
+
+export interface CanonicalQuestion {
+  question_id: string
+  normalized_question: string
+  interviewer_intent: string
+  category: string
+  subtype: string
+  difficulty: string
+  confidence: number
+  source_mode: string
+  answer_source: string
+  reference_answer: string
+  key_points: string[]
+  follow_ups: string[]
+  common_mistakes: string[]
+  source_experiences: string[]
+  question_variants: string[]
+  companies: string[]
+  positions: string[]
+}

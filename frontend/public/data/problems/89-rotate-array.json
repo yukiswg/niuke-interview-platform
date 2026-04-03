@@ -1,0 +1,41 @@
+{
+  "id": 89,
+  "title": "Rotate Array",
+  "titleZh": "轮转数组",
+  "slug": "rotate-array",
+  "difficulty": "Medium",
+  "topics": ["数组", "数学"],
+  "description": "## 轮转数组\n\n给定一个整数数组 `nums`，将数组中的元素向右轮转 `k` 个位置，其中 `k` 是非负数。",
+  "inputFormat": "第一行包含两个整数 n 和 k，分别表示数组长度和轮转步数。\n第二行包含 n 个整数，表示数组 nums 的元素。",
+  "outputFormat": "输出一行，包含轮转后的数组元素，用空格分隔。",
+  "examples": [
+    {
+      "input": "7 3\n1 2 3 4 5 6 7",
+      "output": "5 6 7 1 2 3 4",
+      "explanation": "向右轮转 1 步: [7,1,2,3,4,5,6]\n向右轮转 2 步: [6,7,1,2,3,4,5]\n向右轮转 3 步: [5,6,7,1,2,3,4]"
+    },
+    {
+      "input": "4 2\n-1 -100 3 99",
+      "output": "3 99 -1 -100",
+      "explanation": "向右轮转 2 步后得到 [3,99,-1,-100]。"
+    }
+  ],
+  "testCases": [
+    { "input": "7 3\n1 2 3 4 5 6 7", "output": "5 6 7 1 2 3 4" },
+    { "input": "4 2\n-1 -100 3 99", "output": "3 99 -1 -100" },
+    { "input": "1 0\n1", "output": "1" },
+    { "input": "2 3\n1 2", "output": "2 1" },
+    { "input": "3 3\n1 2 3", "output": "1 2 3" },
+    { "input": "5 2\n1 2 3 4 5", "output": "4 5 1 2 3" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n, k = map(int, input().split())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "k 可能大于数组长度，先对 k 取模。",
+    "可以使用三次翻转法：先整体翻转，再翻转前 k 个，最后翻转剩余部分。"
+  ],
+  "solutionCode": "def solve():\n    n, k = map(int, input().split())\n    nums = list(map(int, input().split()))\n    k = k % n\n    if k == 0:\n        print(' '.join(map(str, nums)))\n        return\n    def reverse(arr, l, r):\n        while l < r:\n            arr[l], arr[r] = arr[r], arr[l]\n            l += 1\n            r -= 1\n    reverse(nums, 0, n - 1)\n    reverse(nums, 0, k - 1)\n    reverse(nums, k, n - 1)\n    print(' '.join(map(str, nums)))\n\nsolve()"
+}

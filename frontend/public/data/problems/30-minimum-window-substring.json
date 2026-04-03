@@ -1,0 +1,45 @@
+{
+  "id": 30,
+  "title": "Minimum Window Substring",
+  "titleZh": "最小覆盖子串",
+  "slug": "minimum-window-substring",
+  "difficulty": "Hard",
+  "topics": ["哈希表", "字符串", "滑动窗口"],
+  "description": "## 最小覆盖子串\n\n给你一个字符串 `s`、一个字符串 `t`。返回 `s` 中涵盖 `t` 所有字符的最小子串。如果 `s` 中不存在涵盖 `t` 所有字符的子串，则返回空字符串 `\"\"`。\n\n**注意：**\n- 对于 `t` 中重复字符，我们寻找的子字符串中该字符数量必须不少于 `t` 中该字符数量。\n- 如果 `s` 中存在这样的子串，我们保证它是唯一的答案。\n\n**示例 1：**\n```\n输入：s = \"ADOBECODEBANC\", t = \"ABC\"\n输出：\"BANC\"\n解释：最小覆盖子串 \"BANC\" 包含来自字符串 t 的 'A'、'B' 和 'C'。\n```\n\n**示例 2：**\n```\n输入：s = \"a\", t = \"a\"\n输出：\"a\"\n```\n\n**示例 3：**\n```\n输入：s = \"a\", t = \"aa\"\n输出：\"\"\n解释：t 中两个 'a' 均应包含在 s 的子串中，但 s 中只有一个 'a'，故不存在符合条件的子串。\n```\n\n**提示：**\n- `1 <= s.length, t.length <= 10^5`\n- `s` 和 `t` 由英文字母组成",
+  "inputFormat": "第一行一个字符串 s。\n第二行一个字符串 t。",
+  "outputFormat": "输出最小覆盖子串。如果不存在，输出空行。",
+  "examples": [
+    {
+      "input": "ADOBECODEBANC\nABC",
+      "output": "BANC",
+      "explanation": "最小覆盖子串 \"BANC\" 包含了 t 中所有字符。"
+    },
+    {
+      "input": "a\na",
+      "output": "a",
+      "explanation": "整个字符串 s 就是最小覆盖子串。"
+    },
+    {
+      "input": "a\naa",
+      "output": "",
+      "explanation": "s 中只有一个 'a'，不足以覆盖 t 中的两个 'a'。"
+    }
+  ],
+  "testCases": [
+    { "input": "ADOBECODEBANC\nABC", "output": "BANC" },
+    { "input": "a\na", "output": "a" },
+    { "input": "a\naa", "output": "" },
+    { "input": "ab\nb", "output": "b" },
+    { "input": "abc\ncba", "output": "abc" }
+  ],
+  "template": "import sys\nfrom collections import Counter\n\ndef solve():\n    s = input().strip()\n    t = input().strip()\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用滑动窗口，维护窗口内字符的计数。",
+    "当窗口满足条件时，尝试收缩左边界以找到更小的窗口。"
+  ],
+  "solutionCode": "from collections import Counter\n\ndef solve():\n    s = input().strip()\n    t = input().strip()\n    if not s or not t:\n        print('')\n        return\n    need = Counter(t)\n    missing = len(t)\n    left = 0\n    start, end = 0, float('inf')\n    for right in range(len(s)):\n        if need[s[right]] > 0:\n            missing -= 1\n        need[s[right]] -= 1\n        while missing == 0:\n            if right - left < end - start:\n                start, end = left, right\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n    if end == float('inf'):\n        print('')\n    else:\n        print(s[start:end+1])\n\nsolve()"
+}

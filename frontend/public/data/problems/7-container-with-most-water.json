@@ -1,0 +1,41 @@
+{
+  "id": 7,
+  "title": "Container With Most Water",
+  "titleZh": "盛最多水的容器",
+  "slug": "container-with-most-water",
+  "difficulty": "Medium",
+  "topics": ["数组", "双指针", "贪心"],
+  "description": "## 盛最多水的容器\n\n给定一个长度为 `n` 的整数数组 `height`。有 `n` 条垂线，第 `i` 条线的两个端点是 `(i, 0)` 和 `(i, height[i])`。\n\n找出其中的两条线，使得它们与 x 轴共同构成的容器可以容纳最多的水。\n\n返回容器可以储存的最大水量。\n\n**注意**：你不能倾斜容器。",
+  "inputFormat": "第一行包含一个整数 n，表示数组长度。\n第二行包含 n 个整数，表示 height 数组。",
+  "outputFormat": "输出一个整数，表示最大水量。",
+  "examples": [
+    {
+      "input": "9\n1 8 6 2 5 4 8 3 7",
+      "output": "49",
+      "explanation": "选择第 2 条线（高度8）和第 9 条线（高度7），宽度为 7，面积 = min(8,7) * 7 = 49。"
+    },
+    {
+      "input": "2\n1 1",
+      "output": "1",
+      "explanation": "只有两条线，面积 = min(1,1) * 1 = 1。"
+    }
+  ],
+  "testCases": [
+    { "input": "9\n1 8 6 2 5 4 8 3 7", "output": "49" },
+    { "input": "2\n1 1", "output": "1" },
+    { "input": "4\n4 3 2 1", "output": "4" },
+    { "input": "3\n1 2 1", "output": "2" },
+    { "input": "5\n1 1 1 1 1", "output": "4" },
+    { "input": "6\n1 8 6 2 5 8", "output": "32" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    height = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    # 输出最大水量\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用双指针，从两端向中间收缩。",
+    "每次移动较短的那条线对应的指针。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    height = list(map(int, input().split()))\n    left, right = 0, n - 1\n    ans = 0\n    while left < right:\n        area = min(height[left], height[right]) * (right - left)\n        ans = max(ans, area)\n        if height[left] < height[right]:\n            left += 1\n        else:\n            right -= 1\n    print(ans)\n\nsolve()"
+}

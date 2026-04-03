@@ -1,0 +1,41 @@
+{
+  "id": 76,
+  "title": "Subarray Sum Equals K",
+  "titleZh": "和为 K 的子数组",
+  "slug": "subarray-sum-equals-k",
+  "difficulty": "Medium",
+  "topics": ["数组", "哈希表", "前缀和"],
+  "description": "## 和为 K 的子数组\n\n给你一个整数数组 `nums` 和一个整数 `k`，请你统计并返回该数组中和为 `k` 的连续子数组的个数。\n\n子数组是数组中元素的连续非空序列。",
+  "inputFormat": "第一行包含两个整数 n 和 k，分别表示数组长度和目标和。\n第二行包含 n 个整数，表示数组 nums 的元素。",
+  "outputFormat": "输出一个整数，表示和为 k 的连续子数组的个数。",
+  "examples": [
+    {
+      "input": "3 2\n1 1 1",
+      "output": "2",
+      "explanation": "子数组 [1,1]（下标0-1）和 [1,1]（下标1-2）的和都为2。"
+    },
+    {
+      "input": "3 3\n1 2 3",
+      "output": "2",
+      "explanation": "子数组 [1,2] 和 [3] 的和都为3。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 2\n1 1 1", "output": "2" },
+    { "input": "3 3\n1 2 3", "output": "2" },
+    { "input": "1 0\n0", "output": "1" },
+    { "input": "5 0\n1 -1 1 -1 0", "output": "7" },
+    { "input": "4 -1\n-1 -1 1 1", "output": "3" },
+    { "input": "1 1\n1", "output": "1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n, k = map(int, input().split())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "暴力法时间复杂度为 O(n^2)，考虑如何用前缀和优化。",
+    "使用哈希表记录前缀和出现的次数，当前前缀和为 sum，则 sum - k 出现的次数就是以当前位置结尾的满足条件的子数组个数。"
+  ],
+  "solutionCode": "def solve():\n    n, k = map(int, input().split())\n    nums = list(map(int, input().split()))\n    count = 0\n    prefix_sum = 0\n    d = {0: 1}\n    for num in nums:\n        prefix_sum += num\n        if prefix_sum - k in d:\n            count += d[prefix_sum - k]\n        d[prefix_sum] = d.get(prefix_sum, 0) + 1\n    print(count)\n\nsolve()"
+}

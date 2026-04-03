@@ -1,0 +1,41 @@
+{
+  "id": 82,
+  "title": "House Robber",
+  "titleZh": "打家劫舍",
+  "slug": "house-robber",
+  "difficulty": "Medium",
+  "topics": ["数组", "动态规划"],
+  "description": "## 打家劫舍\n\n你是一个专业的小偷，计划偷窃沿街的房屋。每间房内都藏有一定的现金，影响你偷窃的唯一制约因素就是相邻的房屋装有相互连通的防盗系统，**如果两间相邻的房屋在同一晚上被小偷闯入，系统会自动报警**。\n\n给定一个代表每个房屋存放金额的非负整数数组，计算你**不触动警报装置的情况下**，一夜之内能够偷窃到的最高金额。",
+  "inputFormat": "第一行包含一个整数 n，表示房屋数量。\n第二行包含 n 个非负整数，表示每个房屋存放的金额。",
+  "outputFormat": "输出一个整数，表示能够偷窃到的最高金额。",
+  "examples": [
+    {
+      "input": "4\n1 2 3 1",
+      "output": "4",
+      "explanation": "偷窃第1间（金额1）和第3间（金额3），总金额 = 1 + 3 = 4。"
+    },
+    {
+      "input": "5\n2 7 9 3 1",
+      "output": "12",
+      "explanation": "偷窃第1间（金额2）、第3间（金额9）和第5间（金额1），总金额 = 2 + 9 + 1 = 12。"
+    }
+  ],
+  "testCases": [
+    { "input": "4\n1 2 3 1", "output": "4" },
+    { "input": "5\n2 7 9 3 1", "output": "12" },
+    { "input": "1\n5", "output": "5" },
+    { "input": "2\n1 2", "output": "2" },
+    { "input": "6\n2 1 1 2 1 1", "output": "5" },
+    { "input": "3\n0 0 0", "output": "0" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用动态规划，dp[i] 表示偷到第 i 间房屋时的最高金额。",
+    "状态转移：dp[i] = max(dp[i-1], dp[i-2] + nums[i])。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    if n == 0:\n        print(0)\n        return\n    if n == 1:\n        print(nums[0])\n        return\n    prev2 = nums[0]\n    prev1 = max(nums[0], nums[1])\n    for i in range(2, n):\n        curr = max(prev1, prev2 + nums[i])\n        prev2 = prev1\n        prev1 = curr\n    print(prev1)\n\nsolve()"
+}

@@ -1,0 +1,42 @@
+{
+  "id": 61,
+  "title": "Search a 2D Matrix II",
+  "titleZh": "搜索二维矩阵 II",
+  "slug": "search-a-2d-matrix-ii",
+  "difficulty": "Medium",
+  "topics": ["数组", "二分查找"],
+  "description": "## 搜索二维矩阵 II\n\n编写一个高效的算法来搜索 `m x n` 矩阵 `matrix` 中的一个目标值 `target`。该矩阵具有以下特性：\n\n- 每行的元素从左到右升序排列。\n- 每列的元素从上到下升序排列。\n\n**示例 1：**\n- 输入：matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5\n- 输出：true\n\n**示例 2：**\n- 输入：matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 20\n- 输出：false\n\n**提示：**\n- m == matrix.length\n- n == matrix[i].length\n- 1 <= n, m <= 300\n- -10^9 <= matrix[i][j] <= 10^9",
+  "inputFormat": "第一行包含三个整数 m、n 和 target。\n接下来 m 行，每行 n 个整数，空格分隔。",
+  "outputFormat": "输出一行，true 或 false。",
+  "examples": [
+    {
+      "input": "5 5 5\n1 4 7 11 15\n2 5 8 12 19\n3 6 9 16 22\n10 13 14 17 24\n18 21 23 26 30",
+      "output": "true",
+      "explanation": "矩阵中存在目标值 5。"
+    },
+    {
+      "input": "5 5 20\n1 4 7 11 15\n2 5 8 12 19\n3 6 9 16 22\n10 13 14 17 24\n18 21 23 26 30",
+      "output": "false",
+      "explanation": "矩阵中不存在目标值 20。"
+    }
+  ],
+  "testCases": [
+    { "input": "5 5 5\n1 4 7 11 15\n2 5 8 12 19\n3 6 9 16 22\n10 13 14 17 24\n18 21 23 26 30", "output": "true" },
+    { "input": "5 5 20\n1 4 7 11 15\n2 5 8 12 19\n3 6 9 16 22\n10 13 14 17 24\n18 21 23 26 30", "output": "false" },
+    { "input": "1 1 1\n1", "output": "true" },
+    { "input": "1 1 2\n1", "output": "false" },
+    { "input": "3 3 9\n1 2 3\n4 5 6\n7 8 9", "output": "true" },
+    { "input": "2 3 6\n1 3 5\n2 4 6", "output": "true" }
+  ],
+  "template": "import sys\n\ndef solve():\n    m, n, target = map(int, input().split())\n    matrix = []\n    for _ in range(m):\n        row = list(map(int, input().split()))\n        matrix.append(row)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "从矩阵的右上角开始搜索。",
+    "如果当前值等于 target，返回 true。",
+    "如果当前值大于 target，向左移动；如果小于 target，向下移动。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    m, n, target = map(int, input().split())\n    matrix = []\n    for _ in range(m):\n        row = list(map(int, input().split()))\n        matrix.append(row)\n    r, c = 0, n - 1\n    while r < m and c >= 0:\n        if matrix[r][c] == target:\n            print('true')\n            return\n        elif matrix[r][c] > target:\n            c -= 1\n        else:\n            r += 1\n    print('false')\n\nsolve()"
+}

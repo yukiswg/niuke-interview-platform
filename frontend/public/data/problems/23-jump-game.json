@@ -1,0 +1,41 @@
+{
+  "id": 23,
+  "title": "Jump Game",
+  "titleZh": "跳跃游戏",
+  "slug": "jump-game",
+  "difficulty": "Medium",
+  "topics": ["数组", "贪心"],
+  "description": "## 跳跃游戏\n\n给你一个非负整数数组 `nums`，你最初位于数组的**第一个下标**。数组中的每个元素代表你在该位置可以跳跃的最大长度。\n\n判断你是否能够到达最后一个下标。\n\n**示例 1：**\n```\n输入：nums = [2,3,1,1,4]\n输出：true\n解释：可以先跳 1 步，从下标 0 到达下标 1，然后再从下标 1 跳 3 步到达最后一个下标。\n```\n\n**示例 2：**\n```\n输入：nums = [3,2,1,0,4]\n输出：false\n解释：无论怎样，总会到达下标为 3 的位置。但该下标的最大跳跃长度是 0，所以永远不可能到达最后一个下标。\n```\n\n**提示：**\n- `1 <= nums.length <= 10^4`\n- `0 <= nums[i] <= 10^5`",
+  "inputFormat": "第一行包含一个整数 n，表示数组长度。\n第二行包含 n 个非负整数，表示数组 nums。",
+  "outputFormat": "输出 true 或 false。",
+  "examples": [
+    {
+      "input": "5\n2 3 1 1 4",
+      "output": "true",
+      "explanation": "可以先跳 1 步到下标 1，再跳 3 步到达最后一个下标。"
+    },
+    {
+      "input": "5\n3 2 1 0 4",
+      "output": "false",
+      "explanation": "无论怎样都会到达下标 3，该位置最大跳跃长度为 0，无法到达最后一个下标。"
+    }
+  ],
+  "testCases": [
+    { "input": "5\n2 3 1 1 4", "output": "true" },
+    { "input": "5\n3 2 1 0 4", "output": "false" },
+    { "input": "1\n0", "output": "true" },
+    { "input": "2\n0 1", "output": "false" },
+    { "input": "3\n1 1 1", "output": "true" },
+    { "input": "4\n2 0 0 1", "output": "false" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用贪心算法，维护能到达的最远位置。",
+    "遍历数组，如果当前位置超过最远可达位置则无法到达终点。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    max_reach = 0\n    for i in range(n):\n        if i > max_reach:\n            print('false')\n            return\n        max_reach = max(max_reach, i + nums[i])\n    print('true')\n\nsolve()"
+}

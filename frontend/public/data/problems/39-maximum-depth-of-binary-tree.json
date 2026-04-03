@@ -1,0 +1,40 @@
+{
+  "id": 39,
+  "title": "Maximum Depth of Binary Tree",
+  "titleZh": "二叉树的最大深度",
+  "slug": "maximum-depth-of-binary-tree",
+  "difficulty": "Easy",
+  "topics": ["树", "递归"],
+  "description": "## 二叉树的最大深度\n\n给定一个二叉树 `root`，返回其**最大深度**。\n\n二叉树的**最大深度**是指从根节点到最远叶子节点的最长路径上的节点数。\n\n**示例 1：**\n```\n输入：root = [3,9,20,-1,-1,15,7]\n输出：3\n```\n\n**示例 2：**\n```\n输入：root = [1,-1,2]\n输出：2\n```\n\n**提示：**\n- 树中节点的数量在 `[0, 10^4]` 范围内\n- `-100 <= Node.val <= 100`",
+  "inputFormat": "一行空格分隔的整数，表示二叉树的层序遍历，-1 表示 null 节点。\n如果树为空，输入为一个 -1。",
+  "outputFormat": "输出一个整数，表示最大深度。",
+  "examples": [
+    {
+      "input": "3 9 20 -1 -1 15 7",
+      "output": "3",
+      "explanation": "最大深度为 3（路径：3->20->15 或 3->20->7）。"
+    },
+    {
+      "input": "1 -1 2",
+      "output": "2",
+      "explanation": "最大深度为 2（路径：1->2）。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 9 20 -1 -1 15 7", "output": "3" },
+    { "input": "1 -1 2", "output": "2" },
+    { "input": "-1", "output": "0" },
+    { "input": "1", "output": "1" },
+    { "input": "1 2 3 4 -1 -1 5", "output": "3" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "递归：最大深度 = 1 + max(左子树深度, 右子树深度)。",
+    "空节点的深度为 0。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    \n    def depth(node):\n        if not node:\n            return 0\n        return 1 + max(depth(node.left), depth(node.right))\n    \n    print(depth(root))\n\nsolve()"
+}

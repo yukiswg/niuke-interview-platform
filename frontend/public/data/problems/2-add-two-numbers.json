@@ -1,0 +1,46 @@
+{
+  "id": 2,
+  "title": "Add Two Numbers",
+  "titleZh": "两数相加",
+  "slug": "add-two-numbers",
+  "difficulty": "Medium",
+  "topics": ["链表", "数学", "递归"],
+  "description": "## 两数相加\n\n给你两个**非空**的链表，表示两个非负的整数。它们每位数字都是按照**逆序**的方式存储的，并且每个节点只能存储**一位**数字。\n\n请你将两个数相加，并以相同形式返回一个表示和的链表。\n\n你可以假设除了数字 0 之外，这两个数都不会以 0 开头。\n\n**ACM格式说明**：链表用空格分隔的数字序列表示，逆序存储。",
+  "inputFormat": "第一行包含一个整数 n，表示第一个链表的长度。\n第二行包含 n 个整数，表示第一个链表的元素（逆序存储的数字）。\n第三行包含一个整数 m，表示第二个链表的长度。\n第四行包含 m 个整数，表示第二个链表的元素（逆序存储的数字）。",
+  "outputFormat": "输出一行，包含结果链表的元素（逆序存储的数字），用空格分隔。",
+  "examples": [
+    {
+      "input": "3\n2 4 3\n3\n5 6 4",
+      "output": "7 0 8",
+      "explanation": "342 + 465 = 807，逆序存储为 7 0 8。"
+    },
+    {
+      "input": "1\n0\n1\n0",
+      "output": "0",
+      "explanation": "0 + 0 = 0。"
+    },
+    {
+      "input": "7\n9 9 9 9 9 9 9\n4\n9 9 9 9",
+      "output": "8 9 9 9 0 0 0 1",
+      "explanation": "9999999 + 9999 = 10009998，逆序存储为 8 9 9 9 0 0 0 1。"
+    }
+  ],
+  "testCases": [
+    { "input": "3\n2 4 3\n3\n5 6 4", "output": "7 0 8" },
+    { "input": "1\n0\n1\n0", "output": "0" },
+    { "input": "7\n9 9 9 9 9 9 9\n4\n9 9 9 9", "output": "8 9 9 9 0 0 0 1" },
+    { "input": "1\n5\n1\n5", "output": "0 1" },
+    { "input": "2\n1 8\n2\n0 2", "output": "1 0 1" },
+    { "input": "1\n1\n3\n9 9 9", "output": "0 0 0 1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    l1 = list(map(int, input().split()))\n    m = int(input())\n    l2 = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    # 输出结果链表元素，空格分隔\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "模拟竖式加法，从最低位开始逐位相加。",
+    "注意进位的处理，最后可能还有一个额外的进位。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    l1 = list(map(int, input().split()))\n    m = int(input())\n    l2 = list(map(int, input().split()))\n    result = []\n    carry = 0\n    i = 0\n    while i < len(l1) or i < len(l2) or carry:\n        s = carry\n        if i < len(l1):\n            s += l1[i]\n        if i < len(l2):\n            s += l2[i]\n        result.append(s % 10)\n        carry = s // 10\n        i += 1\n    print(' '.join(map(str, result)))\n\nsolve()"
+}

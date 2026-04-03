@@ -1,0 +1,34 @@
+{
+  "id": 49,
+  "title": "LRU Cache",
+  "titleZh": "LRU 缓存",
+  "slug": "lru-cache",
+  "difficulty": "Medium",
+  "topics": ["哈希表", "设计", "链表"],
+  "description": "## LRU 缓存\n\n请你设计并实现一个满足 **LRU（最近最少使用）缓存** 约束的数据结构。\n\n实现 `LRUCache` 类：\n- `LRUCache(int capacity)` 以**正整数**作为容量 `capacity` 初始化 LRU 缓存\n- `int get(int key)` 如果关键字 `key` 存在于缓存中，则返回关键字的值，否则返回 `-1`。\n- `void put(int key, int value)` 如果关键字 `key` 已经存在，则变更其数据值 `value`；如果不存在，则向缓存中插入该组 `key-value`。如果插入操作导致关键字数量超过 `capacity`，则应该**逐出**最久未使用的关键字。\n\n函数 `get` 和 `put` 必须以 `O(1)` 的平均时间复杂度运行。\n\n**示例：**\n```\n输入\ncapacity = 2\nput 1 1\nput 2 2\nget 1       -> 返回 1\nput 3 3     -> 该操作会使得关键字 2 作废\nget 2       -> 返回 -1（未找到）\nput 4 4     -> 该操作会使得关键字 1 作废\nget 1       -> 返回 -1（未找到）\nget 3       -> 返回 3\nget 4       -> 返回 4\n```\n\n**提示：**\n- `1 <= capacity <= 3000`\n- `0 <= key <= 10^4`\n- `0 <= value <= 10^5`\n- 最多调用 `2 * 10^5` 次 `get` 和 `put`",
+  "inputFormat": "第一行包含一个整数 capacity，表示缓存容量。\n后续每行一个操作：\n- `put key value`：插入/更新键值对\n- `get key`：查询键的值",
+  "outputFormat": "对每个 get 操作，输出一行结果。",
+  "examples": [
+    {
+      "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+      "output": "1\n-1\n-1\n3\n4",
+      "explanation": "按照 LRU 策略，最近最少使用的元素会被淘汰。"
+    }
+  ],
+  "testCases": [
+    { "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4", "output": "1\n-1\n-1\n3\n4" },
+    { "input": "1\nput 1 1\nget 1\nput 2 2\nget 1\nget 2", "output": "1\n-1\n2" },
+    { "input": "2\nput 1 1\nput 2 2\nput 1 10\nget 1\nget 2", "output": "10\n2" },
+    { "input": "2\nget 1\nput 1 1\nget 1", "output": "-1\n1" }
+  ],
+  "template": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        # 在此编写你的代码\n    \n    def get(self, key):\n        # 在此编写你的代码\n        pass\n    \n    def put(self, key, value):\n        # 在此编写你的代码\n        pass\n\ndef solve():\n    capacity = int(input())\n    cache = LRUCache(capacity)\n    import sys\n    for line in sys.stdin:\n        line = line.strip()\n        if not line:\n            continue\n        parts = line.split()\n        if parts[0] == 'put':\n            cache.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == 'get':\n            print(cache.get(int(parts[1])))\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用哈希表 + 双向链表实现 O(1) 的 get 和 put。",
+    "Python 中可以使用 OrderedDict 简化实现。"
+  ],
+  "solutionCode": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n    \n    def get(self, key):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            return self.cache[key]\n        return -1\n    \n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\ndef solve():\n    capacity = int(input())\n    cache = LRUCache(capacity)\n    import sys\n    for line in sys.stdin:\n        line = line.strip()\n        if not line:\n            continue\n        parts = line.split()\n        if parts[0] == 'put':\n            cache.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == 'get':\n            print(cache.get(int(parts[1])))\n\nsolve()"
+}

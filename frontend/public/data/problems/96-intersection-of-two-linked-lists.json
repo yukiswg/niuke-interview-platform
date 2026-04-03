@@ -1,0 +1,41 @@
+{
+  "id": 96,
+  "title": "Intersection of Two Linked Lists",
+  "titleZh": "相交链表",
+  "slug": "intersection-of-two-linked-lists",
+  "difficulty": "Easy",
+  "topics": ["链表", "双指针"],
+  "description": "## 相交链表\n\n给你两个单链表的头节点 `headA` 和 `headB`，请你找出并返回两个单链表相交的起始节点。如果两个链表不存在相交节点，返回 `null`（输出 -1）。\n\n注意，链表在相交节点处开始共享后续节点。",
+  "inputFormat": "第一行包含空格分隔的整数，表示链表 A 的非公共部分。\n第二行包含空格分隔的整数，表示链表 B 的非公共部分。\n第三行包含一个整数，表示相交起始节点的值（-1 表示不相交）。如果不为 -1，后面可跟空格分隔的公共部分剩余节点。",
+  "outputFormat": "输出相交节点的值，如果不相交则输出 -1。",
+  "examples": [
+    {
+      "input": "4 1\n5 6 1\n8 4 5",
+      "output": "8",
+      "explanation": "链表 A: 4->1->8->4->5\n链表 B: 5->6->1->8->4->5\n相交节点值为 8。"
+    },
+    {
+      "input": "1 2 3\n4 5 6\n-1",
+      "output": "-1",
+      "explanation": "两个链表不相交。"
+    }
+  ],
+  "testCases": [
+    { "input": "4 1\n5 6 1\n8 4 5", "output": "8" },
+    { "input": "1 2 3\n4 5 6\n-1", "output": "-1" },
+    { "input": "\n\n1 2 3", "output": "1" },
+    { "input": "1\n2\n3", "output": "3" },
+    { "input": "1 2\n3\n-1", "output": "-1" },
+    { "input": "1\n\n2 3", "output": "2" }
+  ],
+  "template": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val; self.next = next\n\ndef build_list(vals):\n    dummy = ListNode(0)\n    curr = dummy\n    for v in vals:\n        curr.next = ListNode(v)\n        curr = curr.next\n    return dummy.next\n\ndef solve():\n    line_a = input().split()\n    line_b = input().split()\n    line_c = input().split()\n    \n    a_vals = [int(x) for x in line_a] if line_a else []\n    b_vals = [int(x) for x in line_b] if line_b else []\n    c_vals = [int(x) for x in line_c] if line_c else []\n    \n    # c_vals[0] == -1 表示不相交\n    # 否则 c_vals 是公共部分\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用双指针法：指针 A 走完链表 A 后走链表 B，指针 B 走完链表 B 后走链表 A。",
+    "如果有交点，两个指针会在交点相遇；如果没有交点，两个指针都会到达末尾 null。"
+  ],
+  "solutionCode": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val; self.next = next\n\ndef build_list(vals):\n    dummy = ListNode(0)\n    curr = dummy\n    for v in vals:\n        curr.next = ListNode(v)\n        curr = curr.next\n    return dummy.next, curr\n\ndef solve():\n    line_a = input().split()\n    line_b = input().split()\n    line_c = input().split()\n    \n    a_vals = [int(x) for x in line_a] if line_a else []\n    b_vals = [int(x) for x in line_b] if line_b else []\n    c_vals = [int(x) for x in line_c] if line_c else []\n    \n    if not c_vals or c_vals[0] == -1:\n        # 不相交\n        print(-1)\n        return\n    \n    # 构建公共部分\n    common_head, _ = build_list(c_vals)\n    \n    # 构建链表 A\n    if a_vals:\n        head_a, tail_a = build_list(a_vals)\n        tail_a.next = common_head\n    else:\n        head_a = common_head\n    \n    # 构建链表 B\n    if b_vals:\n        head_b, tail_b = build_list(b_vals)\n        tail_b.next = common_head\n    else:\n        head_b = common_head\n    \n    # 双指针找交点\n    pa, pb = head_a, head_b\n    while pa != pb:\n        pa = pa.next if pa else head_b\n        pb = pb.next if pb else head_a\n    \n    print(pa.val if pa else -1)\n\nsolve()"
+}

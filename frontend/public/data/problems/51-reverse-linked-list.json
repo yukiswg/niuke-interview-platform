@@ -1,0 +1,41 @@
+{
+  "id": 51,
+  "title": "Reverse Linked List",
+  "titleZh": "反转链表",
+  "slug": "reverse-linked-list",
+  "difficulty": "Easy",
+  "topics": ["链表", "递归"],
+  "description": "## 反转链表\n\n给你单链表的头节点 `head`，请你反转链表，并返回反转后的链表。\n\n**示例 1：**\n- 输入：head = [1,2,3,4,5]\n- 输出：[5,4,3,2,1]\n\n**示例 2：**\n- 输入：head = [1,2]\n- 输出：[2,1]\n\n**示例 3：**\n- 输入：head = []\n- 输出：[]\n\n**提示：**\n- 链表中节点的数目范围是 [0, 5000]\n- -5000 <= Node.val <= 5000",
+  "inputFormat": "一行空格分隔的整数，表示链表节点值。如果为空链表则输入为空行。",
+  "outputFormat": "一行空格分隔的整数，表示反转后的链表。如果为空链表则输出空行。",
+  "examples": [
+    {
+      "input": "1 2 3 4 5",
+      "output": "5 4 3 2 1",
+      "explanation": "将链表 1->2->3->4->5 反转为 5->4->3->2->1。"
+    },
+    {
+      "input": "1 2",
+      "output": "2 1",
+      "explanation": "将链表 1->2 反转为 2->1。"
+    }
+  ],
+  "testCases": [
+    { "input": "1 2 3 4 5", "output": "5 4 3 2 1" },
+    { "input": "1 2", "output": "2 1" },
+    { "input": "1", "output": "1" },
+    { "input": "", "output": "" },
+    { "input": "1 2 3", "output": "3 2 1" },
+    { "input": "10 20 30 40 50 60", "output": "60 50 40 30 20 10" }
+  ],
+  "template": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build_list(vals):\n    dummy = ListNode(0)\n    cur = dummy\n    for v in vals:\n        cur.next = ListNode(v)\n        cur = cur.next\n    return dummy.next\n\ndef print_list(head):\n    res = []\n    while head:\n        res.append(str(head.val))\n        head = head.next\n    print(' '.join(res))\n\ndef solve():\n    line = input().strip()\n    if not line:\n        print('')\n        return\n    vals = list(map(int, line.split()))\n    head = build_list(vals)\n    # 在此编写反转链表的代码\n    \n    print_list(head)\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以用迭代法，维护前驱指针 prev 和当前指针 curr。",
+    "也可以用递归法，先递归反转后面的部分，再调整指针。"
+  ],
+  "solutionCode": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build_list(vals):\n    dummy = ListNode(0)\n    cur = dummy\n    for v in vals:\n        cur.next = ListNode(v)\n        cur = cur.next\n    return dummy.next\n\ndef print_list(head):\n    res = []\n    while head:\n        res.append(str(head.val))\n        head = head.next\n    print(' '.join(res))\n\ndef solve():\n    line = input().strip()\n    if not line:\n        print('')\n        return\n    vals = list(map(int, line.split()))\n    head = build_list(vals)\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev = curr\n        curr = nxt\n    print_list(prev)\n\nsolve()"
+}

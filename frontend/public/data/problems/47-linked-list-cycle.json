@@ -1,0 +1,45 @@
+{
+  "id": 47,
+  "title": "Linked List Cycle",
+  "titleZh": "环形链表",
+  "slug": "linked-list-cycle",
+  "difficulty": "Easy",
+  "topics": ["链表", "双指针"],
+  "description": "## 环形链表\n\n给你一个链表的头节点 `head`，判断链表中是否有环。\n\n如果链表中有某个节点，可以通过连续跟踪 `next` 指针再次到达，则链表中存在环。\n\n如果链表中存在环，则返回 `true`。否则，返回 `false`。\n\n**示例 1：**\n```\n输入：head = [3,2,0,-4], pos = 1\n输出：true\n解释：链表中有一个环，其尾部连接到第二个节点。\n```\n\n**示例 2：**\n```\n输入：head = [1,2], pos = 0\n输出：true\n解释：链表中有一个环，其尾部连接到第一个节点。\n```\n\n**示例 3：**\n```\n输入：head = [1], pos = -1\n输出：false\n解释：链表中没有环。\n```\n\n**提示：**\n- 链表中节点的数目范围是 `[0, 10^4]`\n- `-10^5 <= Node.val <= 10^5`\n- `pos` 为 `-1` 或者链表中的一个**有效索引**",
+  "inputFormat": "第一行包含若干个整数，空格分隔，表示链表的节点值。\n第二行包含一个整数 pos，表示尾节点连接的位置（从0开始），-1 表示没有环。",
+  "outputFormat": "输出 true 或 false。",
+  "examples": [
+    {
+      "input": "3 2 0 -4\n1",
+      "output": "true",
+      "explanation": "尾节点连接到索引 1 的节点（值为 2），形成环。"
+    },
+    {
+      "input": "1 2\n0",
+      "output": "true",
+      "explanation": "尾节点连接到索引 0 的节点（值为 1），形成环。"
+    },
+    {
+      "input": "1\n-1",
+      "output": "false",
+      "explanation": "没有环。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 2 0 -4\n1", "output": "true" },
+    { "input": "1 2\n0", "output": "true" },
+    { "input": "1\n-1", "output": "false" },
+    { "input": "1 2 3\n-1", "output": "false" },
+    { "input": "1 2 3 4\n2", "output": "true" }
+  ],
+  "template": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build_linked_list_with_cycle(vals, pos):\n    if not vals:\n        return None\n    nodes = [ListNode(v) for v in vals]\n    for i in range(len(nodes) - 1):\n        nodes[i].next = nodes[i + 1]\n    if pos >= 0:\n        nodes[-1].next = nodes[pos]\n    return nodes[0]\n\ndef solve():\n    vals = list(map(int, input().split()))\n    pos = int(input())\n    head = build_linked_list_with_cycle(vals, pos)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用快慢指针（Floyd 判圈算法）。",
+    "快指针每次走两步，慢指针每次走一步，如果有环它们一定会相遇。"
+  ],
+  "solutionCode": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build_linked_list_with_cycle(vals, pos):\n    if not vals:\n        return None\n    nodes = [ListNode(v) for v in vals]\n    for i in range(len(nodes) - 1):\n        nodes[i].next = nodes[i + 1]\n    if pos >= 0:\n        nodes[-1].next = nodes[pos]\n    return nodes[0]\n\ndef solve():\n    vals = list(map(int, input().split()))\n    pos = int(input())\n    head = build_linked_list_with_cycle(vals, pos)\n    slow = head\n    fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            print('true')\n            return\n    print('false')\n\nsolve()"
+}

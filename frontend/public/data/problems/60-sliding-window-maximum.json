@@ -1,0 +1,42 @@
+{
+  "id": 60,
+  "title": "Sliding Window Maximum",
+  "titleZh": "滑动窗口最大值",
+  "slug": "sliding-window-maximum",
+  "difficulty": "Hard",
+  "topics": ["数组", "队列", "滑动窗口"],
+  "description": "## 滑动窗口最大值\n\n给你一个整数数组 `nums`，有一个大小为 `k` 的滑动窗口从数组的最左侧移动到数组的最右侧。你只可以看到在滑动窗口内的 `k` 个数字。滑动窗口每次只向右移动一位。\n\n返回滑动窗口中的最大值。\n\n**示例 1：**\n- 输入：nums = [1,3,-1,-3,5,3,6,7], k = 3\n- 输出：[3,3,5,5,6,7]\n\n**示例 2：**\n- 输入：nums = [1], k = 1\n- 输出：[1]\n\n**提示：**\n- 1 <= nums.length <= 10^5\n- -10^4 <= nums[i] <= 10^4\n- 1 <= k <= nums.length",
+  "inputFormat": "第一行包含两个整数 n 和 k，分别表示数组长度和窗口大小。\n第二行包含 n 个整数，表示数组 nums。",
+  "outputFormat": "一行空格分隔的整数，表示每个窗口的最大值。",
+  "examples": [
+    {
+      "input": "8 3\n1 3 -1 -3 5 3 6 7",
+      "output": "3 3 5 5 6 7",
+      "explanation": "窗口位置及最大值：[1,3,-1]->3, [3,-1,-3]->3, [-1,-3,5]->5, [-3,5,3]->5, [5,3,6]->6, [3,6,7]->7。"
+    },
+    {
+      "input": "1 1\n1",
+      "output": "1",
+      "explanation": "只有一个元素，窗口最大值就是该元素。"
+    }
+  ],
+  "testCases": [
+    { "input": "8 3\n1 3 -1 -3 5 3 6 7", "output": "3 3 5 5 6 7" },
+    { "input": "1 1\n1", "output": "1" },
+    { "input": "5 2\n1 2 3 4 5", "output": "2 3 4 5" },
+    { "input": "5 5\n5 4 3 2 1", "output": "5" },
+    { "input": "6 3\n-1 -3 -5 -2 -4 -1", "output": "-1 -2 -2 -1" },
+    { "input": "4 1\n3 1 4 1", "output": "3 1 4 1" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\ndef solve():\n    n, k = map(int, input().split())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用单调递减双端队列。",
+    "队列中存储下标，保持队列中对应值单调递减。",
+    "每次移动窗口时，弹出不在窗口范围内的元素和比当前元素小的元素。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\ndef solve():\n    n, k = map(int, input().split())\n    nums = list(map(int, input().split()))\n    dq = deque()\n    res = []\n    for i in range(n):\n        while dq and dq[0] < i - k + 1:\n            dq.popleft()\n        while dq and nums[dq[-1]] <= nums[i]:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            res.append(str(nums[dq[0]]))\n    print(' '.join(res))\n\nsolve()"
+}

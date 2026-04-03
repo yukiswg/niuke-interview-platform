@@ -1,0 +1,46 @@
+{
+  "id": 18,
+  "title": "Find First and Last Position of Element in Sorted Array",
+  "titleZh": "在排序数组中查找元素的第一个和最后一个位置",
+  "slug": "find-first-and-last-position",
+  "difficulty": "Medium",
+  "topics": ["数组", "二分查找"],
+  "description": "## 在排序数组中查找元素的第一个和最后一个位置\n\n给你一个按照非递减顺序排列的整数数组 `nums`，和一个目标值 `target`。请你找出给定目标值在数组中的开始位置和结束位置。\n\n如果数组中不存在目标值 `target`，返回 `[-1, -1]`。\n\n你必须设计并实现时间复杂度为 `O(log n)` 的算法。",
+  "inputFormat": "第一行包含两个整数 n 和 target，分别表示数组长度和目标值。\n第二行包含 n 个整数，表示非递减排列的数组 nums。",
+  "outputFormat": "输出一行，包含两个整数，表示目标值的开始位置和结束位置（从0开始），用空格分隔。\n如果不存在，输出 -1 -1。",
+  "examples": [
+    {
+      "input": "6 8\n5 7 7 8 8 10",
+      "output": "3 4",
+      "explanation": "target=8 在数组中的第一个位置是下标 3，最后一个位置是下标 4。"
+    },
+    {
+      "input": "6 6\n5 7 7 8 8 10",
+      "output": "-1 -1",
+      "explanation": "target=6 不在数组中。"
+    },
+    {
+      "input": "0 0\n",
+      "output": "-1 -1",
+      "explanation": "空数组，目标值不存在。"
+    }
+  ],
+  "testCases": [
+    { "input": "6 8\n5 7 7 8 8 10", "output": "3 4" },
+    { "input": "6 6\n5 7 7 8 8 10", "output": "-1 -1" },
+    { "input": "0 0\n", "output": "-1 -1" },
+    { "input": "1 1\n1", "output": "0 0" },
+    { "input": "5 3\n3 3 3 3 3", "output": "0 4" },
+    { "input": "4 2\n1 2 2 3", "output": "1 2" }
+  ],
+  "template": "import sys\n\ndef solve():\n    line1 = input().split()\n    n, target = int(line1[0]), int(line1[1])\n    if n == 0:\n        input()  # 读取空行\n        nums = []\n    else:\n        nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    # 输出两个下标，空格分隔\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用两次二分查找，分别找第一个和最后一个位置。",
+    "第一次找 target 的左边界，第二次找右边界。"
+  ],
+  "solutionCode": "def solve():\n    line1 = input().split()\n    n, target = int(line1[0]), int(line1[1])\n    if n == 0:\n        try:\n            input()\n        except:\n            pass\n        print(\"-1 -1\")\n        return\n    nums = list(map(int, input().split()))\n    def bisect_left(nums, target):\n        lo, hi = 0, len(nums)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid\n        return lo\n    def bisect_right(nums, target):\n        lo, hi = 0, len(nums)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] <= target:\n                lo = mid + 1\n            else:\n                hi = mid\n        return lo\n    left = bisect_left(nums, target)\n    right = bisect_right(nums, target) - 1\n    if left <= right and left < n and nums[left] == target:\n        print(left, right)\n    else:\n        print(\"-1 -1\")\n\nsolve()"
+}

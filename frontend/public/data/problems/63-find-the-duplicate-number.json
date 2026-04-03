@@ -1,0 +1,41 @@
+{
+  "id": 63,
+  "title": "Find the Duplicate Number",
+  "titleZh": "寻找重复数",
+  "slug": "find-the-duplicate-number",
+  "difficulty": "Medium",
+  "topics": ["数组", "双指针"],
+  "description": "## 寻找重复数\n\n给定一个包含 `n + 1` 个整数的数组 `nums`，其数字都在 `[1, n]` 范围内（包括 1 和 n），可知至少存在一个重复的整数。\n\n假设 `nums` 只有**一个重复的整数**，返回这个重复的数。\n\n你设计的解决方案必须**不修改**数组 `nums` 且只用常量级 O(1) 的额外空间。\n\n**示例 1：**\n- 输入：nums = [1,3,4,2,2]\n- 输出：2\n\n**示例 2：**\n- 输入：nums = [3,1,3,4,2]\n- 输出：3\n\n**提示：**\n- 1 <= n <= 10^5\n- nums.length == n + 1\n- 1 <= nums[i] <= n\n- nums 中只有一个整数出现两次或多次，其余整数均只出现一次",
+  "inputFormat": "第一行一个整数 n+1，表示数组长度。\n第二行 n+1 个整数，表示数组 nums。",
+  "outputFormat": "输出一个整数，表示重复的数。",
+  "examples": [
+    {
+      "input": "5\n1 3 4 2 2",
+      "output": "2",
+      "explanation": "数字 2 出现了两次。"
+    },
+    {
+      "input": "5\n3 1 3 4 2",
+      "output": "3",
+      "explanation": "数字 3 出现了两次。"
+    }
+  ],
+  "testCases": [
+    { "input": "5\n1 3 4 2 2", "output": "2" },
+    { "input": "5\n3 1 3 4 2", "output": "3" },
+    { "input": "2\n1 1", "output": "1" },
+    { "input": "6\n1 2 3 4 5 3", "output": "3" },
+    { "input": "4\n2 2 2 2", "output": "2" },
+    { "input": "7\n1 4 6 3 5 2 4", "output": "4" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以将数组看作链表，nums[i] 是节点 i 指向的下一个节点。",
+    "问题转化为寻找链表中环的入口，使用快慢指针（Floyd 判圈算法）。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    slow = nums[0]\n    fast = nums[0]\n    while True:\n        slow = nums[slow]\n        fast = nums[nums[fast]]\n        if slow == fast:\n            break\n    slow = nums[0]\n    while slow != fast:\n        slow = nums[slow]\n        fast = nums[fast]\n    print(slow)\n\nsolve()"
+}

@@ -1,0 +1,46 @@
+{
+  "id": 3,
+  "title": "Longest Substring Without Repeating Characters",
+  "titleZh": "无重复字符的最长子串",
+  "slug": "longest-substring-without-repeating-characters",
+  "difficulty": "Medium",
+  "topics": ["哈希表", "字符串", "滑动窗口"],
+  "description": "## 无重复字符的最长子串\n\n给定一个字符串 `s`，请你找出其中不含有重复字符的**最长子串**的长度。",
+  "inputFormat": "一行，包含一个字符串 s（由英文字母、数字、符号和空格组成）。",
+  "outputFormat": "输出一个整数，表示不含重复字符的最长子串的长度。",
+  "examples": [
+    {
+      "input": "abcabcbb",
+      "output": "3",
+      "explanation": "因为无重复字符的最长子串是 \"abc\"，所以其长度为 3。"
+    },
+    {
+      "input": "bbbbb",
+      "output": "1",
+      "explanation": "因为无重复字符的最长子串是 \"b\"，所以其长度为 1。"
+    },
+    {
+      "input": "pwwkew",
+      "output": "3",
+      "explanation": "因为无重复字符的最长子串是 \"wke\"，所以其长度为 3。注意答案必须是子串，\"pwke\" 是子序列而不是子串。"
+    }
+  ],
+  "testCases": [
+    { "input": "abcabcbb", "output": "3" },
+    { "input": "bbbbb", "output": "1" },
+    { "input": "pwwkew", "output": "3" },
+    { "input": "\n", "output": "0" },
+    { "input": "a", "output": "1" },
+    { "input": "abcdefg", "output": "7" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input()\n    # 在此编写你的代码\n    \n    # 输出最长子串长度\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用滑动窗口维护一个不含重复字符的子串。",
+    "用哈希集合或哈希表记录窗口中的字符及其位置。"
+  ],
+  "solutionCode": "def solve():\n    s = input()\n    char_index = {}\n    left = 0\n    ans = 0\n    for right, c in enumerate(s):\n        if c in char_index and char_index[c] >= left:\n            left = char_index[c] + 1\n        char_index[c] = right\n        ans = max(ans, right - left + 1)\n    print(ans)\n\nsolve()"
+}

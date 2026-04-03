@@ -1,0 +1,42 @@
+{
+  "id": 64,
+  "title": "Longest Increasing Subsequence",
+  "titleZh": "最长递增子序列",
+  "slug": "longest-increasing-subsequence",
+  "difficulty": "Medium",
+  "topics": ["数组", "动态规划", "二分查找"],
+  "description": "## 最长递增子序列\n\n给你一个整数数组 `nums`，找到其中最长严格递增子序列的长度。\n\n**子序列**是由数组派生而来的序列，删除（或不删除）数组中的元素而不改变其余元素的顺序。例如，`[3,6,2,7]` 是数组 `[0,3,1,6,2,2,7]` 的子序列。\n\n**示例 1：**\n- 输入：nums = [10,9,2,5,3,7,101,18]\n- 输出：4\n- 解释：最长递增子序列是 [2,3,7,101]，因此长度为 4。\n\n**示例 2：**\n- 输入：nums = [0,1,0,3,2,3]\n- 输出：4\n\n**示例 3：**\n- 输入：nums = [7,7,7,7,7,7,7]\n- 输出：1\n\n**提示：**\n- 1 <= nums.length <= 2500\n- -10^4 <= nums[i] <= 10^4",
+  "inputFormat": "第一行一个整数 n，表示数组长度。\n第二行 n 个整数，表示数组 nums。",
+  "outputFormat": "输出一个整数，表示最长严格递增子序列的长度。",
+  "examples": [
+    {
+      "input": "8\n10 9 2 5 3 7 101 18",
+      "output": "4",
+      "explanation": "最长递增子序列是 [2,3,7,101]，长度为 4。"
+    },
+    {
+      "input": "6\n0 1 0 3 2 3",
+      "output": "4",
+      "explanation": "最长递增子序列是 [0,1,2,3]，长度为 4。"
+    }
+  ],
+  "testCases": [
+    { "input": "8\n10 9 2 5 3 7 101 18", "output": "4" },
+    { "input": "6\n0 1 0 3 2 3", "output": "4" },
+    { "input": "7\n7 7 7 7 7 7 7", "output": "1" },
+    { "input": "1\n5", "output": "1" },
+    { "input": "5\n1 2 3 4 5", "output": "5" },
+    { "input": "5\n5 4 3 2 1", "output": "1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "动态规划：dp[i] 表示以 nums[i] 结尾的最长递增子序列长度。",
+    "进阶：使用贪心 + 二分查找可以达到 O(n log n) 的时间复杂度。",
+    "维护一个 tails 数组，tails[i] 是长度为 i+1 的递增子序列的最小末尾元素。"
+  ],
+  "solutionCode": "import sys\nimport bisect\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    tails = []\n    for x in nums:\n        pos = bisect.bisect_left(tails, x)\n        if pos == len(tails):\n            tails.append(x)\n        else:\n            tails[pos] = x\n    print(len(tails))\n\nsolve()"
+}

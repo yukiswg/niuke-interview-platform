@@ -1,0 +1,42 @@
+{
+  "id": 58,
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "titleZh": "二叉树的最近公共祖先",
+  "slug": "lowest-common-ancestor",
+  "difficulty": "Medium",
+  "topics": ["树", "递归"],
+  "description": "## 二叉树的最近公共祖先\n\n给定一个二叉树，找到该树中两个指定节点的最近公共祖先。\n\n最近公共祖先的定义为：对于有根树 T 的两个节点 p、q，最近公共祖先表示为一个节点 x，满足 x 是 p、q 的祖先且 x 的深度尽可能大（一个节点也可以是它自己的祖先）。\n\n**示例 1：**\n- 输入：root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1\n- 输出：3\n\n**示例 2：**\n- 输入：root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4\n- 输出：5\n\n**提示：**\n- 树中节点数目在范围 [2, 10^5] 内\n- -10^9 <= Node.val <= 10^9\n- 所有 Node.val 互不相同\n- p != q\n- p 和 q 均存在于给定的二叉树中",
+  "inputFormat": "第一行空格分隔的整数，表示二叉树的层序遍历，-1 表示 null。\n第二行两个整数 p 和 q，表示两个目标节点的值。",
+  "outputFormat": "输出一个整数，表示最近公共祖先的值。",
+  "examples": [
+    {
+      "input": "3 5 1 6 2 0 8 -1 -1 7 4\n5 1",
+      "output": "3",
+      "explanation": "节点 5 和节点 1 的最近公共祖先是节点 3。"
+    },
+    {
+      "input": "3 5 1 6 2 0 8 -1 -1 7 4\n5 4",
+      "output": "5",
+      "explanation": "节点 5 和节点 4 的最近公共祖先是节点 5（一个节点可以是自己的祖先）。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 5 1 6 2 0 8 -1 -1 7 4\n5 1", "output": "3" },
+    { "input": "3 5 1 6 2 0 8 -1 -1 7 4\n5 4", "output": "5" },
+    { "input": "1 2\n1 2", "output": "1" },
+    { "input": "3 5 1 6 2 0 8 -1 -1 7 4\n6 4", "output": "5" },
+    { "input": "3 5 1 6 2 0 8 -1 -1 7 4\n0 8", "output": "1" },
+    { "input": "3 5 1 6 2 0 8 -1 -1 7 4\n7 8", "output": "3" }
+  ],
+  "template": "from collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    p_val, q_val = map(int, input().split())\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "递归遍历：如果当前节点是 p 或 q，返回当前节点。",
+    "分别在左右子树中查找 p 和 q，如果左右都找到了，当前节点就是 LCA。",
+    "如果只在一边找到，返回那一边的结果。"
+  ],
+  "solutionCode": "from collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef lca(root, p_val, q_val):\n    if not root: return None\n    if root.val == p_val or root.val == q_val: return root\n    left = lca(root.left, p_val, q_val)\n    right = lca(root.right, p_val, q_val)\n    if left and right: return root\n    return left if left else right\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    p_val, q_val = map(int, input().split())\n    result = lca(root, p_val, q_val)\n    print(result.val)\n\nsolve()"
+}

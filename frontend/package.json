@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@types/katex": "^0.16.8",
+    "katex": "^0.16.44",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },

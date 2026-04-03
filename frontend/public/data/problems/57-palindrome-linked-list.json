@@ -1,0 +1,41 @@
+{
+  "id": 57,
+  "title": "Palindrome Linked List",
+  "titleZh": "回文链表",
+  "slug": "palindrome-linked-list",
+  "difficulty": "Easy",
+  "topics": ["链表", "双指针"],
+  "description": "## 回文链表\n\n给你一个单链表的头节点 `head`，请你判断该链表是否为回文链表。如果是，返回 `true`；否则，返回 `false`。\n\n**示例 1：**\n- 输入：head = [1,2,2,1]\n- 输出：true\n\n**示例 2：**\n- 输入：head = [1,2]\n- 输出：false\n\n**提示：**\n- 链表中节点数目在范围 [1, 10^5] 内\n- 0 <= Node.val <= 9\n\n**进阶：**你能否用 O(n) 时间复杂度和 O(1) 空间复杂度解决此题？",
+  "inputFormat": "一行空格分隔的整数，表示链表节点值。",
+  "outputFormat": "输出一行，true 或 false。",
+  "examples": [
+    {
+      "input": "1 2 2 1",
+      "output": "true",
+      "explanation": "链表为 1->2->2->1，是回文。"
+    },
+    {
+      "input": "1 2",
+      "output": "false",
+      "explanation": "链表为 1->2，不是回文。"
+    }
+  ],
+  "testCases": [
+    { "input": "1 2 2 1", "output": "true" },
+    { "input": "1 2", "output": "false" },
+    { "input": "1", "output": "true" },
+    { "input": "1 2 3 2 1", "output": "true" },
+    { "input": "1 2 3 4 5", "output": "false" },
+    { "input": "1 1 1 1", "output": "true" }
+  ],
+  "template": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build_list(vals):\n    dummy = ListNode(0)\n    cur = dummy\n    for v in vals:\n        cur.next = ListNode(v)\n        cur = cur.next\n    return dummy.next\n\ndef solve():\n    line = input().strip()\n    vals = list(map(int, line.split()))\n    head = build_list(vals)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以将链表值复制到数组中，然后判断数组是否回文。",
+    "进阶：用快慢指针找到中点，反转后半部分，然后逐一比较。"
+  ],
+  "solutionCode": "import sys\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef build_list(vals):\n    dummy = ListNode(0)\n    cur = dummy\n    for v in vals:\n        cur.next = ListNode(v)\n        cur = cur.next\n    return dummy.next\n\ndef solve():\n    line = input().strip()\n    vals = list(map(int, line.split()))\n    head = build_list(vals)\n    arr = []\n    cur = head\n    while cur:\n        arr.append(cur.val)\n        cur = cur.next\n    print('true' if arr == arr[::-1] else 'false')\n\nsolve()"
+}

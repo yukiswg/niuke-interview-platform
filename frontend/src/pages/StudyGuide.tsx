@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
+import { usePremium } from '../hooks/useData'
+import type { PremiumQuestion } from '../types'
+import MathText from '../components/MathText'
 
 interface Module {
   name: string
@@ -25,7 +28,7 @@ const guides: Guide[] = [
     icon: '🤖',
     description: '大语言模型、智能体系统、RAG、微调与对齐技术',
     totalQuestions: 47,
-    totalWords: '~3.2 万字',
+    totalWords: '47 道精选题目',
     color: 'from-indigo-500/20 to-purple-500/20',
     modules: [
       { name: 'Agent 系统', count: 8, hot: true, keywords: ['ReAct', 'Function Calling', 'Multi-Agent', '工具调用', '规划与执行', 'Memory 机制', '自主决策', 'Agent 框架'] },
@@ -46,7 +49,7 @@ const guides: Guide[] = [
     icon: '💻',
     description: '数据结构、操作系统、网络、数据库与系统设计',
     totalQuestions: 40,
-    totalWords: '~2.8 万字',
+    totalWords: '40 道精选题目',
     color: 'from-cyan-500/20 to-blue-500/20',
     modules: [
       { name: '数据结构与算法', count: 6, hot: true, keywords: ['排序算法', '二叉树', '图算法', '动态规划', '哈希表', '复杂度分析'] },
@@ -65,7 +68,7 @@ const guides: Guide[] = [
     icon: '📈',
     description: '推荐系统、召回排序、深度学习与工程实践',
     totalQuestions: 33,
-    totalWords: '~2.5 万字',
+    totalWords: '33 道精选题目',
     color: 'from-amber-500/20 to-orange-500/20',
     modules: [
       { name: '推荐系统架构', count: 3, hot: true, keywords: ['召回-粗排-精排-重排', '实时/离线链路', '特征服务'] },
@@ -136,8 +139,93 @@ function GuideCard({
   )
 }
 
-function ModuleItem({ module, index }: { module: Module; index: number }) {
+const difficultyColor: Record<string, string> = {
+  easy: 'bg-success/20 text-success',
+  medium: 'bg-warning/20 text-warning',
+  hard: 'bg-danger/20 text-danger',
+  简单: 'bg-success/20 text-success',
+  中等: 'bg-warning/20 text-warning',
+  困难: 'bg-danger/20 text-danger',
+}
+
+function matchPremiumForModule(module: Module, premiumList: PremiumQuestion[]): PremiumQuestion[] {
+  // 把模块名也加入关键词（去除"系统"、"技术"等通用词）
+  const moduleNameParts = module.name.replace(/[系统技术基础架构工程实践]/g, '').trim()
+  const allKeywords = [...module.keywords, module.name]
+  if (moduleNameParts.length >= 2) allKeywords.push(moduleNameParts)
+
+  const kwLower = allKeywords.map(k => k.toLowerCase())
+
+  const seen = new Set<string>()
+  return premiumList.filter(pq => {
+    if (seen.has(pq.id)) return false
+
+    // 构建所有可搜索文本
+    const targets = [
+      ...pq.relatedTopics.map(t => t.toLowerCase()),
+      pq.category.toLowerCase(),
+      pq.question.toLowerCase(),
+      pq.detailedAnswer.toLowerCase(),
+      ...pq.keyPoints.map(p => p.toLowerCase()),
+      (pq.tips || '').toLowerCase(),
+    ]
+
+    const matched = kwLower.some(kw => targets.some(t => t.includes(kw) || kw.includes(t)))
+    if (matched) seen.add(pq.id)
+    return matched
+  })
+}
+
+function PremiumMatchCard({ pq, isExpanded, onToggle }: { pq: PremiumQuestion; isExpanded: boolean; onToggle: () => void }) {
+  const diffClass = difficultyColor[pq.difficulty.toLowerCase()] || 'bg-surface text-text-muted'
+  const preview = pq.detailedAnswer.length > 150
+    ? pq.detailedAnswer.slice(0, 150) + '...'
+    : pq.detailedAnswer
+
+  return (
+    <div className="glass rounded-lg border border-border/30 overflow-hidden">
+      <div
+        className="p-3 cursor-pointer hover:bg-surface/30 transition-colors"
+        onClick={(e) => { e.stopPropagation(); e.preventDefault(); onToggle() }}
+      >
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <p className="text-xs text-text leading-relaxed flex-1">{pq.question}</p>
+          <span className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${diffClass}`}>
+            {pq.difficulty}
+          </span>
+        </div>
+        <p className="text-xs text-text-muted leading-relaxed mb-2"><MathText text={preview} /></p>
+        <span className="text-xs text-primary-light hover:text-primary transition-colors font-medium">
+          {isExpanded ? '收起题解 ▾' : '查看完整题解 →'}
+        </span>
+      </div>
+      {isExpanded && (
+        <div className="p-3 pt-0 border-t border-border/30 animate-in">
+          <div className="p-3 rounded-lg bg-surface/50 mt-2">
+            <div className="text-xs text-text leading-relaxed whitespace-pre-wrap"><MathText text={pq.detailedAnswer} /></div>
+          </div>
+          {pq.keyPoints.length > 0 && (
+            <div className="mt-3">
+              <p className="text-xs font-medium text-primary-light mb-1.5">关键要点:</p>
+              <ul className="space-y-1">
+                {pq.keyPoints.map((point, i) => (
+                  <li key={i} className="text-xs text-text/85 flex items-start gap-1.5">
+                    <span className="text-primary-light mt-0.5 shrink-0">•</span>
+                    <MathText text={point} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ModuleItem({ module, index, premiumMatches }: { module: Module; index: number; premiumMatches: PremiumQuestion[] }) {
   const [expanded, setExpanded] = useState(false)
+  const [expandedAnswer, setExpandedAnswer] = useState<string | null>(null)
 
   return (
     <div
@@ -160,6 +248,11 @@ function ModuleItem({ module, index }: { module: Module; index: number }) {
               必背
             </span>
           )}
+          {premiumMatches.length > 0 && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-primary-light font-medium shrink-0">
+              {premiumMatches.length} 题解
+            </span>
+          )}
         </div>
 
         <span className="text-xs text-text-muted shrink-0">{module.count} 题</span>
@@ -171,7 +264,7 @@ function ModuleItem({ module, index }: { module: Module; index: number }) {
 
       {expanded && (
         <div className="px-5 pb-4 pl-15 animate-in">
-          <div className="ml-10 flex flex-wrap gap-2">
+          <div className="ml-10 flex flex-wrap gap-2 mb-4">
             {module.keywords.map(kw => (
               <span
                 key={kw}
@@ -181,6 +274,27 @@ function ModuleItem({ module, index }: { module: Module; index: number }) {
               </span>
             ))}
           </div>
+
+          <div className="ml-10 space-y-2">
+            {premiumMatches.length > 0 ? (
+              <>
+                <p className="text-xs text-text-muted font-medium mb-2">相关精选题解:</p>
+                {premiumMatches.slice(0, 5).map(pq => (
+                  <PremiumMatchCard
+                    key={pq.id}
+                    pq={pq}
+                    isExpanded={expandedAnswer === pq.id}
+                    onToggle={() => setExpandedAnswer(prev => prev === pq.id ? null : pq.id)}
+                  />
+                ))}
+                {premiumMatches.length > 5 && (
+                  <p className="text-xs text-text-muted mt-2">还有 {premiumMatches.length - 5} 道相关题解</p>
+                )}
+              </>
+            ) : (
+              <p className="text-xs text-text-muted/60 italic">暂无精选题解，可在题库中搜索相关题目</p>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -189,8 +303,17 @@ function ModuleItem({ module, index }: { module: Module; index: number }) {
 
 export default function StudyGuide() {
   const [activeGuide, setActiveGuide] = useState<string>('llm')
+  const { data: premiumList } = usePremium()
 
   const currentGuide = guides.find(g => g.id === activeGuide)!
+
+  const premiumMatchesByModule = useMemo(() => {
+    const map = new Map<string, PremiumQuestion[]>()
+    currentGuide.modules.forEach(mod => {
+      map.set(mod.name, matchPremiumForModule(mod, premiumList))
+    })
+    return map
+  }, [currentGuide, premiumList])
 
   const totalAll = guides.reduce((s, g) => s + g.totalQuestions, 0)
   const hotModules = currentGuide.modules.filter(m => m.hot)
@@ -256,7 +379,7 @@ export default function StudyGuide() {
         {/* Module list */}
         <div className="space-y-2">
           {currentGuide.modules.map((mod, i) => (
-            <ModuleItem key={mod.name} module={mod} index={i} />
+            <ModuleItem key={mod.name} module={mod} index={i} premiumMatches={premiumMatchesByModule.get(mod.name) || []} />
           ))}
         </div>
 

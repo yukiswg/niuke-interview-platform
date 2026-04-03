@@ -1,0 +1,46 @@
+{
+  "id": 6,
+  "title": "Wildcard Matching",
+  "titleZh": "通配符匹配",
+  "slug": "wildcard-matching",
+  "difficulty": "Hard",
+  "topics": ["字符串", "动态规划", "贪心"],
+  "description": "## 通配符匹配\n\n给你一个输入字符串 `s` 和一个字符模式 `p`，请你实现一个支持 `'?'` 和 `'*'` 匹配规则的通配符匹配：\n\n- `'?'` 可以匹配任何单个字符。\n- `'*'` 可以匹配任意字符序列（包括空序列）。\n\n判定匹配成功需要覆盖**整个**输入字符串（而非部分）。",
+  "inputFormat": "第一行包含字符串 s（仅由小写英文字母组成）。\n第二行包含模式 p（由小写英文字母、'?' 和 '*' 组成）。",
+  "outputFormat": "输出 true 或 false，表示是否匹配。",
+  "examples": [
+    {
+      "input": "aa\na",
+      "output": "false",
+      "explanation": "\"a\" 无法匹配 \"aa\" 整个字符串。"
+    },
+    {
+      "input": "aa\n*",
+      "output": "true",
+      "explanation": "\"*\" 可以匹配任意字符串。"
+    },
+    {
+      "input": "cb\n?a",
+      "output": "false",
+      "explanation": "'?' 匹配 'c'，但 'a' 无法匹配 'b'。"
+    }
+  ],
+  "testCases": [
+    { "input": "aa\na", "output": "false" },
+    { "input": "aa\n*", "output": "true" },
+    { "input": "cb\n?a", "output": "false" },
+    { "input": "adceb\n*a*b", "output": "true" },
+    { "input": "acdcb\na*c?b", "output": "false" },
+    { "input": "\n*", "output": "true" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input()\n    p = input()\n    # 在此编写你的代码\n    \n    # 输出 true 或 false\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用动态规划，dp[i][j] 表示 s 的前 i 个字符与 p 的前 j 个字符是否匹配。",
+    "注意 '*' 可以匹配空序列的情况。"
+  ],
+  "solutionCode": "def solve():\n    s = input()\n    p = input()\n    m, n = len(s), len(p)\n    dp = [[False] * (n + 1) for _ in range(m + 1)]\n    dp[0][0] = True\n    for j in range(1, n + 1):\n        if p[j - 1] == '*':\n            dp[0][j] = dp[0][j - 1]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if p[j - 1] == '*':\n                dp[i][j] = dp[i - 1][j] or dp[i][j - 1]\n            elif p[j - 1] == '?' or s[i - 1] == p[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n    print(\"true\" if dp[m][n] else \"false\")\n\nsolve()"
+}

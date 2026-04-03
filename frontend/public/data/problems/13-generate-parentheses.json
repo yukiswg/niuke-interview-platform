@@ -1,0 +1,39 @@
+{
+  "id": 13,
+  "title": "Generate Parentheses",
+  "titleZh": "括号生成",
+  "slug": "generate-parentheses",
+  "difficulty": "Medium",
+  "topics": ["字符串", "动态规划", "回溯"],
+  "description": "## 括号生成\n\n数字 `n` 代表生成括号的对数，请你设计一个函数，用于能够生成所有可能的并且**有效的**括号组合。",
+  "inputFormat": "一行，包含一个整数 n（1 <= n <= 8）。",
+  "outputFormat": "输出若干行，每行一个有效的括号组合。按字典序排列。",
+  "examples": [
+    {
+      "input": "3",
+      "output": "((()))\n(()())\n(())()\n()(())\n()()()",
+      "explanation": "3 对括号有 5 种有效组合。"
+    },
+    {
+      "input": "1",
+      "output": "()",
+      "explanation": "1 对括号只有 1 种有效组合。"
+    }
+  ],
+  "testCases": [
+    { "input": "3", "output": "((()))\n(()())\n(())()\n()(())\n()()()" },
+    { "input": "1", "output": "()" },
+    { "input": "2", "output": "(())\n()()" },
+    { "input": "4", "output": "(((())))\n((()()))\n((())())\n((()))()\n(()(()))\n(()()())\n(()())()\n(())(())\n(())()()\n()((()))\n()(()())\n()(())()\n()()(())\n()()()()" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    # 在此编写你的代码\n    \n    # 每行输出一个有效括号组合\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": false
+  },
+  "hints": [
+    "使用回溯法，维护当前左括号和右括号的数量。",
+    "只有当左括号数量小于 n 时才能添加左括号，右括号数量小于左括号时才能添加右括号。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    result = []\n    def backtrack(s, left, right):\n        if len(s) == 2 * n:\n            result.append(s)\n            return\n        if left < n:\n            backtrack(s + '(', left + 1, right)\n        if right < left:\n            backtrack(s + ')', left, right + 1)\n    backtrack('', 0, 0)\n    result.sort()\n    for r in result:\n        print(r)\n\nsolve()"
+}

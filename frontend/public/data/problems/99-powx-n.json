@@ -1,0 +1,47 @@
+{
+  "id": 99,
+  "title": "Pow(x, n)",
+  "titleZh": "Pow(x, n)",
+  "slug": "powx-n",
+  "difficulty": "Medium",
+  "topics": ["数学", "递归"],
+  "description": "## Pow(x, n)\n\n实现 `pow(x, n)`，即计算 `x` 的整数 `n` 次幂函数（即 x^n）。",
+  "inputFormat": "一行，包含一个浮点数 x 和一个整数 n，用空格分隔。",
+  "outputFormat": "输出一个浮点数，保留 5 位小数。",
+  "examples": [
+    {
+      "input": "2.00000 10",
+      "output": "1024.00000",
+      "explanation": "2^10 = 1024。"
+    },
+    {
+      "input": "2.10000 3",
+      "output": "9.26100",
+      "explanation": "2.1^3 = 9.261。"
+    },
+    {
+      "input": "2.00000 -2",
+      "output": "0.25000",
+      "explanation": "2^(-2) = 1/(2^2) = 0.25。"
+    }
+  ],
+  "testCases": [
+    { "input": "2.00000 10", "output": "1024.00000" },
+    { "input": "2.10000 3", "output": "9.26100" },
+    { "input": "2.00000 -2", "output": "0.25000" },
+    { "input": "1.00000 0", "output": "1.00000" },
+    { "input": "0.50000 -3", "output": "8.00000" },
+    { "input": "3.00000 -1", "output": "0.33333" }
+  ],
+  "template": "import sys\n\ndef solve():\n    parts = input().split()\n    x = float(parts[0])\n    n = int(parts[1])\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true,
+    "floatTolerance": 0.00001
+  },
+  "hints": [
+    "使用快速幂算法，将时间复杂度降为 O(log n)。",
+    "注意 n 为负数的情况，x^(-n) = 1 / x^n。"
+  ],
+  "solutionCode": "def solve():\n    parts = input().split()\n    x = float(parts[0])\n    n = int(parts[1])\n    \n    def quick_pow(x, n):\n        if n == 0:\n            return 1.0\n        if n < 0:\n            x = 1.0 / x\n            n = -n\n        result = 1.0\n        while n > 0:\n            if n % 2 == 1:\n                result *= x\n            x *= x\n            n //= 2\n        return result\n    \n    ans = quick_pow(x, n)\n    print(f'{ans:.5f}')\n\nsolve()"
+}

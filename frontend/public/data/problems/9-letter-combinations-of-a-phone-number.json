@@ -1,0 +1,45 @@
+{
+  "id": 9,
+  "title": "Letter Combinations of a Phone Number",
+  "titleZh": "电话号码的字母组合",
+  "slug": "letter-combinations-of-a-phone-number",
+  "difficulty": "Medium",
+  "topics": ["哈希表", "字符串", "回溯"],
+  "description": "## 电话号码的字母组合\n\n给定一个仅包含数字 `2-9` 的字符串，返回所有它能表示的字母组合。答案可以按**任意顺序**返回。\n\n数字到字母的映射如下（与电话按键相同）：\n\n- 2: abc\n- 3: def\n- 4: ghi\n- 5: jkl\n- 6: mno\n- 7: pqrs\n- 8: tuv\n- 9: wxyz\n\n注意 1 不对应任何字母。",
+  "inputFormat": "一行，包含一个数字字符串 digits（长度为 0 到 4）。",
+  "outputFormat": "输出若干行，每行一个字母组合。按字典序排列。\n如果输入为空字符串，输出空行。",
+  "examples": [
+    {
+      "input": "23",
+      "output": "ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf",
+      "explanation": "数字 2 对应 \"abc\"，数字 3 对应 \"def\"，组合结果如上。"
+    },
+    {
+      "input": "",
+      "output": "",
+      "explanation": "输入为空，无字母组合。"
+    },
+    {
+      "input": "2",
+      "output": "a\nb\nc",
+      "explanation": "数字 2 对应 \"abc\"。"
+    }
+  ],
+  "testCases": [
+    { "input": "23", "output": "ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf" },
+    { "input": "\n", "output": "" },
+    { "input": "2", "output": "a\nb\nc" },
+    { "input": "79", "output": "pw\npx\npy\npz\nqw\nqx\nqy\nqz\nrw\nrx\nry\nrz\nsw\nsx\nsy\nsz" },
+    { "input": "9", "output": "w\nx\ny\nz" }
+  ],
+  "template": "import sys\n\ndef solve():\n    digits = input().strip()\n    # 在此编写你的代码\n    \n    # 每行输出一个字母组合\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": false
+  },
+  "hints": [
+    "使用回溯法，逐个数字地构建字母组合。",
+    "也可以使用 itertools.product 来生成组合。"
+  ],
+  "solutionCode": "def solve():\n    digits = input().strip()\n    if not digits:\n        print(\"\")\n        return\n    mapping = {'2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl',\n               '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz'}\n    result = []\n    def backtrack(idx, path):\n        if idx == len(digits):\n            result.append(''.join(path))\n            return\n        for c in mapping[digits[idx]]:\n            path.append(c)\n            backtrack(idx + 1, path)\n            path.pop()\n    backtrack(0, [])\n    result.sort()\n    for r in result:\n        print(r)\n\nsolve()"
+}

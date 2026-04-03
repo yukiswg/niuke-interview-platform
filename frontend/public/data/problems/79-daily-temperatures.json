@@ -1,0 +1,41 @@
+{
+  "id": 79,
+  "title": "Daily Temperatures",
+  "titleZh": "每日温度",
+  "slug": "daily-temperatures",
+  "difficulty": "Medium",
+  "topics": ["栈", "数组"],
+  "description": "## 每日温度\n\n给定一个整数数组 `temperatures`，表示每天的温度，返回一个数组 `answer`，其中 `answer[i]` 是指对于第 `i` 天，下一个更高温度出现在几天后。如果气温在这之后都不会升高，请在该位置用 `0` 来代替。",
+  "inputFormat": "第一行包含一个整数 n，表示天数。\n第二行包含 n 个整数，表示每天的温度。",
+  "outputFormat": "输出一行，包含 n 个整数，用空格分隔，表示每天需要等待的天数。",
+  "examples": [
+    {
+      "input": "8\n73 74 75 71 69 72 76 73",
+      "output": "1 1 4 2 1 1 0 0",
+      "explanation": "第1天73度，第2天74度更高，等待1天；最后两天没有更高温度，为0。"
+    },
+    {
+      "input": "4\n30 40 50 60",
+      "output": "1 1 1 0",
+      "explanation": "每天的下一天都更暖和，最后一天除外。"
+    }
+  ],
+  "testCases": [
+    { "input": "8\n73 74 75 71 69 72 76 73", "output": "1 1 4 2 1 1 0 0" },
+    { "input": "4\n30 40 50 60", "output": "1 1 1 0" },
+    { "input": "4\n30 60 90 20", "output": "1 1 0 0" },
+    { "input": "1\n50", "output": "0" },
+    { "input": "5\n55 55 55 55 55", "output": "0 0 0 0 0" },
+    { "input": "5\n90 80 70 80 90", "output": "0 3 1 1 0" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    temperatures = list(map(int, input().split()))\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用单调递减栈来解决此问题。",
+    "栈中存储下标，当遇到比栈顶温度高的温度时，弹出栈顶并计算等待天数。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    temperatures = list(map(int, input().split()))\n    answer = [0] * n\n    stack = []\n    for i in range(n):\n        while stack and temperatures[i] > temperatures[stack[-1]]:\n            j = stack.pop()\n            answer[j] = i - j\n        stack.append(i)\n    print(' '.join(map(str, answer)))\n\nsolve()"
+}

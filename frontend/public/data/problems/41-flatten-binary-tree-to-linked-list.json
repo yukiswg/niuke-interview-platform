@@ -1,0 +1,45 @@
+{
+  "id": 41,
+  "title": "Flatten Binary Tree to Linked List",
+  "titleZh": "二叉树展开为链表",
+  "slug": "flatten-binary-tree-to-linked-list",
+  "difficulty": "Medium",
+  "topics": ["树", "递归"],
+  "description": "## 二叉树展开为链表\n\n给你二叉树的根结点 `root`，请你将它展开为一个单链表：\n- 展开后的单链表应该同样使用 `TreeNode`，其中 `right` 子指针指向链表中下一个结点，而左子指针始终为 `null`。\n- 展开后的单链表应该与二叉树**前序遍历**顺序相同。\n\n**示例 1：**\n```\n输入：root = [1,2,5,3,4,-1,6]\n输出：[1,-1,2,-1,3,-1,4,-1,5,-1,6]\n```\n\n**示例 2：**\n```\n输入：root = []\n输出：[]\n```\n\n**提示：**\n- 树中结点数在范围 `[0, 2000]` 内\n- `-100 <= Node.val <= 100`",
+  "inputFormat": "一行空格分隔的整数，表示二叉树的层序遍历，-1 表示 null 节点。\n如果树为空，输入为一个 -1。",
+  "outputFormat": "一行空格分隔的整数，表示展开后的链表（即前序遍历的结果）。\n如果树为空，输出空行。",
+  "examples": [
+    {
+      "input": "1 2 5 3 4 -1 6",
+      "output": "1 2 3 4 5 6",
+      "explanation": "按前序遍历展开为链表：1->2->3->4->5->6。"
+    },
+    {
+      "input": "-1",
+      "output": "",
+      "explanation": "空树。"
+    },
+    {
+      "input": "1",
+      "output": "1",
+      "explanation": "只有根节点。"
+    }
+  ],
+  "testCases": [
+    { "input": "1 2 5 3 4 -1 6", "output": "1 2 3 4 5 6" },
+    { "input": "-1", "output": "" },
+    { "input": "1", "output": "1" },
+    { "input": "1 2 -1 3", "output": "1 2 3" },
+    { "input": "1 -1 2 -1 3", "output": "1 2 3" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "先前序遍历获取所有节点，然后按顺序连接。",
+    "也可以使用迭代法：将左子树插入到当前节点和右子树之间。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    if not root:\n        print('')\n        return\n    result = []\n    def preorder(node):\n        if not node:\n            return\n        result.append(str(node.val))\n        preorder(node.left)\n        preorder(node.right)\n    preorder(root)\n    print(' '.join(result))\n\nsolve()"
+}

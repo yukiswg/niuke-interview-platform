@@ -1,0 +1,40 @@
+{
+  "id": 34,
+  "title": "Maximal Rectangle",
+  "titleZh": "最大矩形",
+  "slug": "maximal-rectangle",
+  "difficulty": "Hard",
+  "topics": ["栈", "动态规划"],
+  "description": "## 最大矩形\n\n给定一个仅包含 `0` 和 `1`、大小为 `rows x cols` 的二维二进制矩阵，找出只包含 `1` 的最大矩形，并返回其面积。\n\n**示例 1：**\n```\n输入：matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]\n输出：6\n解释：最大矩形如上图所示。\n```\n\n**示例 2：**\n```\n输入：matrix = [[\"0\"]]\n输出：0\n```\n\n**提示：**\n- `rows == matrix.length`\n- `cols == matrix[0].length`\n- `1 <= rows, cols <= 200`\n- `matrix[i][j]` 为 `'0'` 或 `'1'`",
+  "inputFormat": "第一行包含两个整数 rows 和 cols。\n接下来 rows 行，每行 cols 个字符（0 或 1），空格分隔。",
+  "outputFormat": "输出一个整数，表示最大矩形面积。",
+  "examples": [
+    {
+      "input": "4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0",
+      "output": "6",
+      "explanation": "第 2-3 行、第 3-5 列构成面积为 6 的最大矩形。"
+    },
+    {
+      "input": "1 1\n0",
+      "output": "0",
+      "explanation": "矩阵中没有 1，面积为 0。"
+    }
+  ],
+  "testCases": [
+    { "input": "4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0", "output": "6" },
+    { "input": "1 1\n0", "output": "0" },
+    { "input": "1 1\n1", "output": "1" },
+    { "input": "2 2\n1 1\n1 1", "output": "4" },
+    { "input": "3 3\n1 1 0\n1 1 0\n0 0 0", "output": "4" }
+  ],
+  "template": "import sys\n\ndef solve():\n    rows, cols = map(int, input().split())\n    matrix = []\n    for _ in range(rows):\n        matrix.append(list(map(int, input().split())))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "将每一行看作柱状图的底部，用「柱状图中最大矩形」的方法求解。",
+    "逐行累加高度，遇到 0 则高度归零。"
+  ],
+  "solutionCode": "def solve():\n    rows, cols = map(int, input().split())\n    matrix = []\n    for _ in range(rows):\n        matrix.append(list(map(int, input().split())))\n    \n    def largest_rect(heights):\n        stack = []\n        max_area = 0\n        n = len(heights)\n        for i in range(n + 1):\n            h = heights[i] if i < n else 0\n            while stack and heights[stack[-1]] > h:\n                height = heights[stack.pop()]\n                width = i if not stack else i - stack[-1] - 1\n                max_area = max(max_area, height * width)\n            stack.append(i)\n        return max_area\n    \n    heights = [0] * cols\n    max_area = 0\n    for i in range(rows):\n        for j in range(cols):\n            heights[j] = heights[j] + 1 if matrix[i][j] == 1 else 0\n        max_area = max(max_area, largest_rect(heights))\n    print(max_area)\n\nsolve()"
+}

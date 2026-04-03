@@ -1,0 +1,40 @@
+{
+  "id": 40,
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "titleZh": "从前序与中序遍历序列构造二叉树",
+  "slug": "construct-binary-tree-from-preorder-and-inorder",
+  "difficulty": "Medium",
+  "topics": ["树", "分治"],
+  "description": "## 从前序与中序遍历序列构造二叉树\n\n给定两个整数数组 `preorder` 和 `inorder`，其中 `preorder` 是二叉树的**前序遍历**，`inorder` 是同一棵树的**中序遍历**，请构造二叉树并返回其根节点。\n\n**示例 1：**\n```\n输入：preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]\n输出：[3,9,20,-1,-1,15,7]\n```\n\n**示例 2：**\n```\n输入：preorder = [-1], inorder = [-1]\n输出：[-1]\n```\n\n**提示：**\n- `1 <= preorder.length <= 3000`\n- `inorder.length == preorder.length`\n- `preorder` 和 `inorder` 均**无重复**元素\n- `inorder` 均出现在 `preorder`\n- `preorder` **保证**为二叉树的前序遍历序列\n- `inorder` **保证**为二叉树的中序遍历序列",
+  "inputFormat": "第一行包含一个整数 n，表示节点个数。\n第二行包含 n 个整数，表示前序遍历。\n第三行包含 n 个整数，表示中序遍历。",
+  "outputFormat": "一行空格分隔的整数，表示构造出的二叉树的层序遍历，-1 表示 null 节点（末尾的 null 不输出）。",
+  "examples": [
+    {
+      "input": "5\n3 9 20 15 7\n9 3 15 20 7",
+      "output": "3 9 20 -1 -1 15 7",
+      "explanation": "根据前序和中序遍历构造二叉树。"
+    },
+    {
+      "input": "1\n1\n1",
+      "output": "1",
+      "explanation": "只有一个节点。"
+    }
+  ],
+  "testCases": [
+    { "input": "5\n3 9 20 15 7\n9 3 15 20 7", "output": "3 9 20 -1 -1 15 7" },
+    { "input": "1\n1\n1", "output": "1" },
+    { "input": "3\n1 2 3\n2 1 3", "output": "1 2 3" },
+    { "input": "3\n1 2 3\n3 2 1", "output": "1 2 -1 3" },
+    { "input": "4\n1 2 3 4\n2 1 3 4", "output": "1 2 3 -1 -1 -1 4" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef solve():\n    n = int(input())\n    preorder = list(map(int, input().split()))\n    inorder = list(map(int, input().split()))\n    # 在此编写你的代码，构造二叉树并层序输出\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "前序遍历的第一个元素是根节点。",
+    "在中序遍历中找到根节点的位置，左边是左子树，右边是右子树。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef solve():\n    n = int(input())\n    preorder = list(map(int, input().split()))\n    inorder = list(map(int, input().split()))\n    \n    in_map = {v: i for i, v in enumerate(inorder)}\n    \n    def build(pre_start, pre_end, in_start, in_end):\n        if pre_start > pre_end:\n            return None\n        root_val = preorder[pre_start]\n        root = TreeNode(root_val)\n        in_root = in_map[root_val]\n        left_size = in_root - in_start\n        root.left = build(pre_start + 1, pre_start + left_size, in_start, in_root - 1)\n        root.right = build(pre_start + left_size + 1, pre_end, in_root + 1, in_end)\n        return root\n    \n    root = build(0, n - 1, 0, n - 1)\n    \n    # 层序输出\n    if not root:\n        print('')\n        return\n    result = []\n    queue = deque([root])\n    while queue:\n        node = queue.popleft()\n        if node:\n            result.append(str(node.val))\n            queue.append(node.left)\n            queue.append(node.right)\n        else:\n            result.append('-1')\n    # 去掉末尾的 -1\n    while result and result[-1] == '-1':\n        result.pop()\n    print(' '.join(result))\n\nsolve()"
+}

@@ -1,0 +1,42 @@
+{
+  "id": 68,
+  "title": "House Robber III",
+  "titleZh": "打家劫舍 III",
+  "slug": "house-robber-iii",
+  "difficulty": "Medium",
+  "topics": ["树", "动态规划", "递归"],
+  "description": "## 打家劫舍 III\n\n小偷又发现了一个新的可行窃的地区。这个地区只有一个入口，我们称之为 `root`。\n\n除了 `root` 之外，每栋房子有且只有一个「父」房子与之相连。一番侦察之后，聪明的小偷意识到「这个地方的所有房屋的排列类似于一棵二叉树」。如果**两个直接相连的房子在同一天晚上被打劫**，房屋将自动报警。\n\n给定二叉树的 `root`，返回在不触动警报的情况下，小偷能够盗取的最高金额。\n\n**示例 1：**\n- 输入：root = [3,2,3,null,3,null,1]\n- 输出：7\n- 解释：小偷一晚能够盗取的最高金额 3 + 3 + 1 = 7\n\n**示例 2：**\n- 输入：root = [3,4,5,1,3,null,1]\n- 输出：9\n- 解释：小偷一晚能够盗取的最高金额 4 + 5 = 9\n\n**提示：**\n- 树的节点数在 [1, 10^4] 范围内\n- 0 <= Node.val <= 10^4",
+  "inputFormat": "一行空格分隔的整数，表示二叉树的层序遍历，-1 表示 null。",
+  "outputFormat": "输出一个整数，表示能盗取的最高金额。",
+  "examples": [
+    {
+      "input": "3 2 3 -1 3 -1 1",
+      "output": "7",
+      "explanation": "偷根节点 3，左子的右子 3，右子的右子 1，共 7。"
+    },
+    {
+      "input": "3 4 5 1 3 -1 1",
+      "output": "9",
+      "explanation": "偷左子 4 和右子 5，共 9。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 2 3 -1 3 -1 1", "output": "7" },
+    { "input": "3 4 5 1 3 -1 1", "output": "9" },
+    { "input": "5", "output": "5" },
+    { "input": "1 2 3", "output": "5" },
+    { "input": "4 1 -1 2 -1 3", "output": "7" },
+    { "input": "2 1 3 -1 4", "output": "7" }
+  ],
+  "template": "from collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "对每个节点返回两个值：偷当前节点的最大值和不偷当前节点的最大值。",
+    "偷当前节点 = 当前值 + 不偷左子 + 不偷右子",
+    "不偷当前节点 = max(偷左子, 不偷左子) + max(偷右子, 不偷右子)"
+  ],
+  "solutionCode": "from collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef rob(node):\n    if not node:\n        return (0, 0)\n    left = rob(node.left)\n    right = rob(node.right)\n    rob_this = node.val + left[1] + right[1]\n    skip_this = max(left) + max(right)\n    return (rob_this, skip_this)\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    print(max(rob(root)))\n\nsolve()"
+}

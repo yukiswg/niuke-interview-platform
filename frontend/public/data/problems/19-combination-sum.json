@@ -1,0 +1,46 @@
+{
+  "id": 19,
+  "title": "Combination Sum",
+  "titleZh": "组合总和",
+  "slug": "combination-sum",
+  "difficulty": "Medium",
+  "topics": ["数组", "回溯"],
+  "description": "## 组合总和\n\n给你一个**无重复元素**的整数数组 `candidates` 和一个目标整数 `target`，找出 `candidates` 中可以使数字之和为目标数 `target` 的所有**不同组合**，并以列表形式返回。你可以按**任意顺序**返回这些组合。\n\n`candidates` 中的**同一个**数字可以**无限制重复被选取**。如果至少一个数字的被选数量不同，则两种组合是不同的。\n\n对于给定的输入，保证和为 `target` 的不同组合数少于 150 个。",
+  "inputFormat": "第一行包含两个整数 n 和 target，分别表示数组长度和目标值。\n第二行包含 n 个整数，表示候选数组 candidates。",
+  "outputFormat": "输出若干行，每行一个组合，组合中的数字从小到大排列，用空格分隔。\n所有组合按字典序排列。\n如果没有满足条件的组合，输出空行。",
+  "examples": [
+    {
+      "input": "4 7\n2 3 6 7",
+      "output": "2 2 3\n7",
+      "explanation": "2 + 2 + 3 = 7，7 = 7。这两个组合就是所有的组合。"
+    },
+    {
+      "input": "3 7\n2 3 5",
+      "output": "2 2 3\n2 5",
+      "explanation": "2 + 2 + 3 = 7，2 + 5 = 7。"
+    },
+    {
+      "input": "1 1\n2",
+      "output": "",
+      "explanation": "没有满足条件的组合。"
+    }
+  ],
+  "testCases": [
+    { "input": "4 7\n2 3 6 7", "output": "2 2 3\n7" },
+    { "input": "3 7\n2 3 5", "output": "2 2 3\n2 5" },
+    { "input": "1 1\n2", "output": "" },
+    { "input": "1 1\n1", "output": "1" },
+    { "input": "3 8\n2 3 5", "output": "2 2 2 2\n2 3 3\n3 5" },
+    { "input": "2 4\n1 2", "output": "1 1 1 1\n1 1 2\n2 2" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n, target = map(int, input().split())\n    candidates = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    # 每行输出一个组合，数字从小到大排列\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": false
+  },
+  "hints": [
+    "使用回溯法，每次可以选择当前数字或跳过。",
+    "为避免重复组合，可以先排序，然后每次只从当前位置开始选。"
+  ],
+  "solutionCode": "def solve():\n    n, target = map(int, input().split())\n    candidates = list(map(int, input().split()))\n    candidates.sort()\n    result = []\n    def backtrack(start, path, remaining):\n        if remaining == 0:\n            result.append(list(path))\n            return\n        for i in range(start, len(candidates)):\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            backtrack(i, path, remaining - candidates[i])\n            path.pop()\n    backtrack(0, [], target)\n    if not result:\n        print(\"\")\n    else:\n        result.sort()\n        for combo in result:\n            print(' '.join(map(str, combo)))\n\nsolve()"
+}

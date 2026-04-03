@@ -1,0 +1,37 @@
+{
+  "id": 73,
+  "title": "Path Sum III",
+  "titleZh": "路径总和 III",
+  "slug": "path-sum-iii",
+  "difficulty": "Medium",
+  "topics": ["树", "递归", "前缀和"],
+  "description": "## 路径总和 III\n\n给定一个二叉树的根节点 `root`，和一个整数 `targetSum`，求该二叉树里节点值之和等于 `targetSum` 的**路径**的数目。\n\n**路径**不需要从根节点开始，也不需要在叶子节点结束，但是路径方向必须是向下的（只能从父节点到子节点）。\n\n**示例 1：**\n- 输入：root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8\n- 输出：3\n- 解释：和等于 8 的路径有 3 条：5->3, 5->2->1, -3->11\n\n**示例 2：**\n- 输入：root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22\n- 输出：3\n\n**提示：**\n- 二叉树的节点个数的范围是 [0, 1000]\n- -10^9 <= Node.val <= 10^9\n- -1000 <= targetSum <= 1000",
+  "inputFormat": "第一行空格分隔的整数，表示二叉树的层序遍历，-1001 表示 null（因为节点值可以是 -1）。\n第二行一个整数 targetSum。",
+  "outputFormat": "输出一个整数，表示满足条件的路径数目。",
+  "examples": [
+    {
+      "input": "10 5 -3 3 2 -1001 11 3 -2 -1001 1\n8",
+      "output": "3",
+      "explanation": "和等于 8 的路径有：5->3, 5->2->1, -3->11。"
+    }
+  ],
+  "testCases": [
+    { "input": "10 5 -3 3 2 -1001 11 3 -2 -1001 1\n8", "output": "3" },
+    { "input": "5 4 8 11 -1001 13 4 7 2 -1001 -1001 5 1\n22", "output": "3" },
+    { "input": "1\n1", "output": "1" },
+    { "input": "1\n0", "output": "0" },
+    { "input": "1 2 3\n3", "output": "2" },
+    { "input": "0 1 1\n1", "output": "4" }
+  ],
+  "template": "from collections import deque, defaultdict\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals, null_val=-1001):\n    if not vals or vals[0] == null_val: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != null_val:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != null_val:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    targetSum = int(input())\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用前缀和 + 哈希表可以在 O(n) 时间内解决。",
+    "维护从根到当前节点的路径前缀和，查找是否存在前缀和差为 targetSum 的路径。",
+    "注意回溯时要将当前前缀和从哈希表中移除。"
+  ],
+  "solutionCode": "from collections import deque, defaultdict\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals, null_val=-1001):\n    if not vals or vals[0] == null_val: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != null_val:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != null_val:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    targetSum = int(input())\n    prefix_count = defaultdict(int)\n    prefix_count[0] = 1\n    result = 0\n    def dfs(node, cur_sum):\n        nonlocal result\n        if not node:\n            return\n        cur_sum += node.val\n        result += prefix_count[cur_sum - targetSum]\n        prefix_count[cur_sum] += 1\n        dfs(node.left, cur_sum)\n        dfs(node.right, cur_sum)\n        prefix_count[cur_sum] -= 1\n    dfs(root, 0)\n    print(result)\n\nsolve()"
+}

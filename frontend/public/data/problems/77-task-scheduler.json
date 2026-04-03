@@ -1,0 +1,41 @@
+{
+  "id": 77,
+  "title": "Task Scheduler",
+  "titleZh": "任务调度器",
+  "slug": "task-scheduler",
+  "difficulty": "Medium",
+  "topics": ["数组", "贪心", "排序"],
+  "description": "## 任务调度器\n\n给你一个用字符数组 `tasks` 表示的 CPU 需要执行的任务列表，用字母 A 到 Z 表示，以及一个冷却时间 `n`。每个周期或每个时间单位，CPU 将会执行一个任务。在每个 CPU 周期之间，CPU 可以完成一个任务或者处于待命状态。\n\n但是，两个**相同种类**的任务之间必须有长度为整数 `n` 的冷却时间，因此至少有连续 `n` 个单位时间内 CPU 在执行不同的任务，或者处于待命状态。\n\n你需要计算完成所有任务所需要的**最短时间**。",
+  "inputFormat": "第一行包含一个字符串，由大写字母组成，字母之间用空格分隔，表示任务列表。\n第二行包含一个整数 n，表示冷却时间。",
+  "outputFormat": "输出一个整数，表示完成所有任务所需要的最短时间。",
+  "examples": [
+    {
+      "input": "A A A B B B\n2",
+      "output": "8",
+      "explanation": "一种可能的执行顺序：A B idle A B idle A B，总时间为8。"
+    },
+    {
+      "input": "A A A B B B\n0",
+      "output": "6",
+      "explanation": "冷却时间为0，可以连续执行：A A A B B B，总时间为6。"
+    }
+  ],
+  "testCases": [
+    { "input": "A A A B B B\n2", "output": "8" },
+    { "input": "A A A B B B\n0", "output": "6" },
+    { "input": "A A A A A A B C D E F G\n2", "output": "16" },
+    { "input": "A\n2", "output": "1" },
+    { "input": "A A B B C C\n1", "output": "6" },
+    { "input": "A A A B B B C C C\n2", "output": "9" }
+  ],
+  "template": "import sys\n\ndef solve():\n    tasks = input().split()\n    n = int(input())\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "考虑出现次数最多的任务，它决定了最短时间的下界。",
+    "公式：(maxCount - 1) * (n + 1) + countOfMax，其中 maxCount 是出现最多的次数，countOfMax 是出现次数等于 maxCount 的任务种类数。"
+  ],
+  "solutionCode": "def solve():\n    tasks = input().split()\n    n = int(input())\n    from collections import Counter\n    freq = Counter(tasks)\n    max_count = max(freq.values())\n    count_of_max = sum(1 for v in freq.values() if v == max_count)\n    result = max(len(tasks), (max_count - 1) * (n + 1) + count_of_max)\n    print(result)\n\nsolve()"
+}

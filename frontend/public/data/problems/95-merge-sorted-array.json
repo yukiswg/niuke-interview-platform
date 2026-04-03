@@ -1,0 +1,41 @@
+{
+  "id": 95,
+  "title": "Merge Sorted Array",
+  "titleZh": "合并两个有序数组",
+  "slug": "merge-sorted-array",
+  "difficulty": "Easy",
+  "topics": ["数组", "双指针", "排序"],
+  "description": "## 合并两个有序数组\n\n给你两个按**非递减顺序**排列的整数数组 `nums1` 和 `nums2`，请你将 `nums2` 合并到 `nums1` 中，使合并后的数组同样按**非递减顺序**排列。\n\n最终，合并后数组应该直接输出，不需要返回。",
+  "inputFormat": "第一行包含两个整数 m 和 n，分别表示 nums1 中有效元素的个数和 nums2 的长度。\n第二行包含 m 个整数，表示 nums1 的有效元素。\n第三行包含 n 个整数，表示 nums2 的元素。",
+  "outputFormat": "输出一行，包含合并后的数组元素，用空格分隔。",
+  "examples": [
+    {
+      "input": "3 3\n1 2 3\n2 5 6",
+      "output": "1 2 2 3 5 6",
+      "explanation": "合并后的数组为 [1,2,2,3,5,6]。"
+    },
+    {
+      "input": "1 0\n1\n",
+      "output": "1",
+      "explanation": "nums2 为空，合并后还是 [1]。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 3\n1 2 3\n2 5 6", "output": "1 2 2 3 5 6" },
+    { "input": "1 0\n1\n", "output": "1" },
+    { "input": "0 1\n\n1", "output": "1" },
+    { "input": "3 3\n1 1 1\n1 1 1", "output": "1 1 1 1 1 1" },
+    { "input": "2 3\n4 5\n1 2 3", "output": "1 2 3 4 5" },
+    { "input": "4 2\n1 3 5 7\n2 4", "output": "1 2 3 4 5 7" }
+  ],
+  "template": "import sys\n\ndef solve():\n    lines = sys.stdin.read().split('\\n')\n    m, n = map(int, lines[0].split())\n    nums1 = [int(x) for x in lines[1].split()] if m > 0 and len(lines) > 1 and lines[1].strip() else []\n    nums2 = [int(x) for x in lines[2].split()] if n > 0 and len(lines) > 2 and lines[2].strip() else []\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以简单地合并两个数组后排序。",
+    "也可以使用双指针从后往前合并，避免覆盖 nums1 的有效元素。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    lines = sys.stdin.read().split('\\n')\n    m, n = map(int, lines[0].split())\n    nums1 = [int(x) for x in lines[1].split()] if m > 0 and len(lines) > 1 and lines[1].strip() else []\n    nums2 = [int(x) for x in lines[2].split()] if n > 0 and len(lines) > 2 and lines[2].strip() else []\n    result = sorted(nums1 + nums2)\n    print(' '.join(map(str, result)))\n\nsolve()"
+}

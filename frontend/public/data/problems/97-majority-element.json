@@ -1,0 +1,41 @@
+{
+  "id": 97,
+  "title": "Majority Element",
+  "titleZh": "多数元素",
+  "slug": "majority-element",
+  "difficulty": "Easy",
+  "topics": ["数组", "分治", "排序"],
+  "description": "## 多数元素\n\n给定一个大小为 `n` 的数组 `nums`，返回其中的多数元素。多数元素是指在数组中出现次数**大于** `n/2` 的元素。\n\n你可以假设数组是非空的，并且给定的数组总是存在多数元素。",
+  "inputFormat": "第一行包含一个整数 n，表示数组长度。\n第二行包含 n 个整数，表示数组 nums 的元素。",
+  "outputFormat": "输出一个整数，表示多数元素。",
+  "examples": [
+    {
+      "input": "3\n3 2 3",
+      "output": "3",
+      "explanation": "3 出现了 2 次，大于 3/2 = 1.5 次。"
+    },
+    {
+      "input": "7\n2 2 1 1 1 2 2",
+      "output": "2",
+      "explanation": "2 出现了 4 次，大于 7/2 = 3.5 次。"
+    }
+  ],
+  "testCases": [
+    { "input": "3\n3 2 3", "output": "3" },
+    { "input": "7\n2 2 1 1 1 2 2", "output": "2" },
+    { "input": "1\n1", "output": "1" },
+    { "input": "5\n1 1 1 2 2", "output": "1" },
+    { "input": "6\n5 5 5 5 1 2", "output": "5" },
+    { "input": "3\n-1 -1 2", "output": "-1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "Boyer-Moore 投票算法可以在 O(n) 时间和 O(1) 空间内解决。",
+    "维护一个候选元素和计数器，遇到相同元素计数加一，不同则减一，减到零时更换候选。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    candidate = nums[0]\n    count = 1\n    for i in range(1, n):\n        if count == 0:\n            candidate = nums[i]\n            count = 1\n        elif nums[i] == candidate:\n            count += 1\n        else:\n            count -= 1\n    print(candidate)\n\nsolve()"
+}

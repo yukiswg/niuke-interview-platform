@@ -1,0 +1,41 @@
+{
+  "id": 44,
+  "title": "Longest Consecutive Sequence",
+  "titleZh": "最长连续序列",
+  "slug": "longest-consecutive-sequence",
+  "difficulty": "Medium",
+  "topics": ["数组", "哈希表"],
+  "description": "## 最长连续序列\n\n给定一个未排序的整数数组 `nums`，找出数字连续的最长序列（不要求序列元素在原数组中连续）的长度。\n\n请你设计并实现时间复杂度为 `O(n)` 的算法解决此问题。\n\n**示例 1：**\n```\n输入：nums = [100,4,200,1,3,2]\n输出：4\n解释：最长数字连续序列是 [1, 2, 3, 4]，长度为 4。\n```\n\n**示例 2：**\n```\n输入：nums = [0,3,7,2,5,8,4,6,0,1]\n输出：9\n```\n\n**提示：**\n- `0 <= nums.length <= 10^5`\n- `-10^9 <= nums[i] <= 10^9`",
+  "inputFormat": "第一行包含一个整数 n，表示数组长度。\n第二行包含 n 个整数，表示数组 nums。\n如果 n 为 0，则没有第二行。",
+  "outputFormat": "输出一个整数，表示最长连续序列的长度。",
+  "examples": [
+    {
+      "input": "6\n100 4 200 1 3 2",
+      "output": "4",
+      "explanation": "最长连续序列为 [1,2,3,4]，长度为 4。"
+    },
+    {
+      "input": "10\n0 3 7 2 5 8 4 6 0 1",
+      "output": "9",
+      "explanation": "最长连续序列为 [0,1,2,3,4,5,6,7,8]，长度为 9。"
+    }
+  ],
+  "testCases": [
+    { "input": "6\n100 4 200 1 3 2", "output": "4" },
+    { "input": "10\n0 3 7 2 5 8 4 6 0 1", "output": "9" },
+    { "input": "0", "output": "0" },
+    { "input": "1\n1", "output": "1" },
+    { "input": "4\n1 2 0 1", "output": "3" },
+    { "input": "3\n1 3 5", "output": "1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    if n == 0:\n        print(0)\n        return\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用哈希集合存储所有数字。",
+    "只从序列的起点（即 num-1 不在集合中）开始计数。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    if n == 0:\n        print(0)\n        return\n    nums = list(map(int, input().split()))\n    num_set = set(nums)\n    max_len = 0\n    for num in num_set:\n        if num - 1 not in num_set:\n            cur = num\n            length = 1\n            while cur + 1 in num_set:\n                cur += 1\n                length += 1\n            max_len = max(max_len, length)\n    print(max_len)\n\nsolve()"
+}

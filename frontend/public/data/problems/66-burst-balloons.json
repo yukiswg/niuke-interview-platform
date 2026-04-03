@@ -1,0 +1,42 @@
+{
+  "id": 66,
+  "title": "Burst Balloons",
+  "titleZh": "戳气球",
+  "slug": "burst-balloons",
+  "difficulty": "Hard",
+  "topics": ["数组", "动态规划"],
+  "description": "## 戳气球\n\n有 `n` 个气球，编号为 `0` 到 `n - 1`，每个气球上都标有一个数字，这些数字存在数组 `nums` 中。\n\n现在要求你戳破所有的气球。戳破第 `i` 个气球，你可以获得 `nums[i - 1] * nums[i] * nums[i + 1]` 枚硬币。这里的 `i - 1` 和 `i + 1` 代表和 `i` 相邻的两个气球的序号。如果 `i - 1` 或 `i + 1` 超出了数组的边界，那么就当它是一个数字为 `1` 的气球。\n\n求所能获得硬币的最大数量。\n\n**示例 1：**\n- 输入：nums = [3,1,5,8]\n- 输出：167\n- 解释：nums = [3,1,5,8] --> [3,5,8] --> [3,8] --> [8] --> []\n  - coins = 3*1*5 + 3*5*8 + 1*3*8 + 1*8*1 = 167\n\n**示例 2：**\n- 输入：nums = [1,5]\n- 输出：10\n\n**提示：**\n- n == nums.length\n- 1 <= n <= 300\n- 0 <= nums[i] <= 100",
+  "inputFormat": "第一行一个整数 n，表示气球数量。\n第二行 n 个整数，表示每个气球上的数字。",
+  "outputFormat": "输出一个整数，表示最大硬币数量。",
+  "examples": [
+    {
+      "input": "4\n3 1 5 8",
+      "output": "167",
+      "explanation": "戳破顺序为 1,5,3,8，获得 3*1*5 + 3*5*8 + 1*3*8 + 1*8*1 = 167。"
+    },
+    {
+      "input": "2\n1 5",
+      "output": "10",
+      "explanation": "戳破顺序为 1,5，获得 1*1*5 + 1*5*1 = 10。"
+    }
+  ],
+  "testCases": [
+    { "input": "4\n3 1 5 8", "output": "167" },
+    { "input": "2\n1 5", "output": "10" },
+    { "input": "1\n5", "output": "5" },
+    { "input": "3\n1 2 3", "output": "12" },
+    { "input": "5\n1 1 1 1 1", "output": "5" },
+    { "input": "3\n9 76 64", "output": "44416" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "逆向思考：考虑最后一个被戳破的气球。",
+    "dp[i][j] 表示戳破开区间 (i, j) 内所有气球能获得的最大硬币数。",
+    "枚举区间内最后被戳破的气球 k，dp[i][j] = max(dp[i][k] + dp[k][j] + nums[i]*nums[k]*nums[j])。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    nums = [1] + nums + [1]\n    m = len(nums)\n    dp = [[0] * m for _ in range(m)]\n    for length in range(2, m):\n        for i in range(0, m - length):\n            j = i + length\n            for k in range(i + 1, j):\n                dp[i][j] = max(dp[i][j], dp[i][k] + dp[k][j] + nums[i] * nums[k] * nums[j])\n    print(dp[0][m - 1])\n\nsolve()"
+}

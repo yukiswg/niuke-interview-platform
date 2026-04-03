@@ -1,9 +1,28 @@
-import { useState, useMemo } from 'react'
-import { useLeetCode } from '../hooks/useData'
-import type { LeetCodeProblem } from '../types'
+import { useState, useMemo, useCallback } from 'react'
+import { useProblemIndex } from '../hooks/useData'
+import ProblemSolver from './leetcode/ProblemSolver'
+
+interface ProblemEntry {
+  id: number
+  slug: string
+  title: string
+  titleZh: string
+  difficulty: string
+  topics: string[]
+}
 
 type ViewMode = 'card' | 'list'
 type Difficulty = 'All' | 'Easy' | 'Medium' | 'Hard'
+type PageMode = { mode: 'list' } | { mode: 'solve'; problemId: number; slug: string }
+
+function getAcMap(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem('lc-ac-status')
+    return raw ? JSON.parse(raw) : {}
+  } catch {
+    return {}
+  }
+}
 
 const difficultyColor: Record<string, string> = {
   Easy: 'bg-success/20 text-success',
@@ -31,47 +50,34 @@ function SkeletonCard() {
   )
 }
 
-function HintToggle({ hints }: { hints: string[] }) {
-  const [open, setOpen] = useState(false)
-
-  if (hints.length === 0) return null
-
-  return (
-    <div className="mt-3">
-      <button
-        onClick={(e) => { e.stopPropagation(); setOpen(!open) }}
-        className="text-xs text-primary-light hover:text-primary transition-colors flex items-center gap-1"
-      >
-        <span className="text-sm">{open ? '▾' : '▸'}</span>
-        {open ? '收起提示' : `查看提示 (${hints.length})`}
-      </button>
-      {open && (
-        <div className="mt-2 space-y-1.5 animate-in">
-          {hints.map((hint, i) => (
-            <p key={i} className="text-xs text-text-muted pl-3 border-l-2 border-primary/30 leading-relaxed">
-              {hint}
-            </p>
-          ))}
-        </div>
-      )}
-    </div>
-  )
+function getLeetCodeUrl(title: string): string {
+  const slug = title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+  return `https://leetcode.cn/problems/${slug}/`
 }
 
-function ProblemCard({ problem, index }: { problem: LeetCodeProblem; index: number }) {
+function ProblemCard({ problem, index, acMap, onSolve }: {
+  problem: ProblemEntry; index: number; acMap: Record<string, boolean>;
+  onSolve: (id: number, slug: string) => void
+}) {
+  const leetcodeUrl = getLeetCodeUrl(problem.title)
+  const isAc = acMap[String(problem.id)] === true
+
   return (
     <div className="glass rounded-2xl p-5 hover:border-primary/30 transition-all duration-200 hover:shadow-lg hover:shadow-primary/5 animate-in group">
       <div className="flex items-start justify-between mb-2">
-        <span className="text-xs text-text-muted font-mono">#{index + 1}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-text-muted font-mono">#{index + 1}</span>
+          {isAc && <span className="text-success text-sm font-bold" title="已通过">{'\u2713'}</span>}
+        </div>
         <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${difficultyColor[problem.difficulty] || 'bg-surface text-text-muted'}`}>
           {problem.difficulty}
         </span>
       </div>
 
       <h3 className="text-sm font-semibold text-text leading-snug mb-1 group-hover:text-primary-light transition-colors">
-        {problem.title}
+        {problem.titleZh}
       </h3>
-      <p className="text-xs text-text-muted mb-3">{problem.titleZh}</p>
+      <p className="text-xs text-text-muted mb-3">{problem.title}</p>
 
       <div className="flex flex-wrap gap-1.5 mb-1">
         {problem.topics.map(topic => (
@@ -81,24 +87,51 @@ function ProblemCard({ problem, index }: { problem: LeetCodeProblem; index: numb
         ))}
       </div>
 
-      <HintToggle hints={problem.hints} />
+      <div className="mt-3 flex items-center gap-3">
+        <button
+          onClick={(e) => { e.stopPropagation(); onSolve(problem.id, problem.slug) }}
+          className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${
+            isAc
+              ? 'bg-success/20 text-success hover:bg-success/30'
+              : 'bg-primary/20 text-primary-light hover:bg-primary/30'
+          }`}
+        >
+          {isAc ? '再次做题' : '开始做题'}
+        </button>
+        <a
+          href={leetcodeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex items-center gap-1 text-xs text-text-muted hover:text-text transition-colors"
+        >
+          <span>&#8599;</span> LeetCode
+        </a>
+      </div>
     </div>
   )
 }
 
-function ProblemRow({ problem, index }: { problem: LeetCodeProblem; index: number }) {
-  const [showHints, setShowHints] = useState(false)
+function ProblemRow({ problem, index, acMap, onSolve }: {
+  problem: ProblemEntry; index: number; acMap: Record<string, boolean>;
+  onSolve: (id: number, slug: string) => void
+}) {
+  const leetcodeUrl = getLeetCodeUrl(problem.title)
+  const isAc = acMap[String(problem.id)] === true
 
   return (
     <div className="border-b border-border/50 last:border-b-0 hover:bg-surface/30 transition-colors">
       <div className="flex items-center gap-4 px-5 py-3.5">
-        <span className="text-xs text-text-muted font-mono w-8 shrink-0">#{index + 1}</span>
+        <span className="text-xs text-text-muted font-mono w-8 shrink-0 flex items-center gap-1">
+          {isAc && <span className="text-success font-bold">{'\u2713'}</span>}
+          #{index + 1}
+        </span>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-text truncate">{problem.title}</span>
+            <span className="text-sm font-medium text-text truncate">{problem.titleZh}</span>
             <span className="text-xs text-text-muted truncate hidden sm:inline">
-              {problem.titleZh}
+              {problem.title}
             </span>
           </div>
         </div>
@@ -118,36 +151,49 @@ function ProblemRow({ problem, index }: { problem: LeetCodeProblem; index: numbe
           {problem.difficulty}
         </span>
 
-        {problem.hints.length > 0 && (
-          <button
-            onClick={() => setShowHints(!showHints)}
-            className="text-xs text-primary-light hover:text-primary transition-colors shrink-0"
-            title="查看提示"
-          >
-            {showHints ? '▾ 提示' : '▸ 提示'}
-          </button>
-        )}
-      </div>
+        <button
+          onClick={() => onSolve(problem.id, problem.slug)}
+          className={`text-xs font-medium px-2.5 py-1 rounded-lg transition-colors shrink-0 ${
+            isAc
+              ? 'bg-success/20 text-success hover:bg-success/30'
+              : 'bg-primary/20 text-primary-light hover:bg-primary/30'
+          }`}
+        >
+          {isAc ? '再做' : '做题'}
+        </button>
 
-      {showHints && problem.hints.length > 0 && (
-        <div className="px-5 pb-3 pl-14 space-y-1 animate-in">
-          {problem.hints.map((hint, i) => (
-            <p key={i} className="text-xs text-text-muted pl-3 border-l-2 border-primary/30 leading-relaxed">
-              {hint}
-            </p>
-          ))}
-        </div>
-      )}
+        <a
+          href={leetcodeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="text-xs text-text-muted hover:text-text transition-colors shrink-0"
+          title="在 LeetCode 打开"
+        >
+          &#8599;
+        </a>
+      </div>
     </div>
   )
 }
 
 export default function LeetCodeHub() {
-  const { data, loading } = useLeetCode()
+  const { data, loading, error, retry } = useProblemIndex()
   const [search, setSearch] = useState('')
   const [difficulty, setDifficulty] = useState<Difficulty>('All')
   const [selectedTopic, setSelectedTopic] = useState<string>('All')
   const [viewMode, setViewMode] = useState<ViewMode>('card')
+  const [pageMode, setPageMode] = useState<PageMode>({ mode: 'list' })
+  const [acMap, setAcMap] = useState<Record<string, boolean>>(getAcMap)
+
+  const handleSolve = useCallback((id: number, slug: string) => {
+    setPageMode({ mode: 'solve', problemId: id, slug })
+  }, [])
+
+  const handleBack = useCallback(() => {
+    setPageMode({ mode: 'list' })
+    setAcMap(getAcMap())
+  }, [])
 
   const allTopics = useMemo(() => {
     const set = new Set<string>()
@@ -175,6 +221,11 @@ export default function LeetCodeHub() {
     })
   }, [data, difficulty, selectedTopic, search])
 
+  // Render solver mode
+  if (pageMode.mode === 'solve') {
+    return <ProblemSolver problemId={pageMode.problemId} slug={pageMode.slug} onBack={handleBack} />
+  }
+
   if (loading) {
     return (
       <div className="space-y-6 animate-in">
@@ -187,6 +238,20 @@ export default function LeetCodeHub() {
         <div className="h-10 bg-surface-light/40 rounded-xl animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {Array.from({ length: 9 }).map((_, i) => <SkeletonCard key={i} />)}
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center py-20">
+        <div className="glass rounded-2xl p-8 text-center max-w-md">
+          <p className="text-red-400 text-lg font-semibold mb-2">加载失败</p>
+          <p className="text-text-muted text-sm mb-4">{error}</p>
+          <button onClick={retry} className="px-4 py-2 rounded-lg bg-primary/20 text-primary-light hover:bg-primary/30 transition-colors text-sm font-medium">
+            重新加载
+          </button>
         </div>
       </div>
     )
@@ -322,7 +387,7 @@ export default function LeetCodeHub() {
       ) : viewMode === 'card' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((p, i) => (
-            <ProblemCard key={p.id} problem={p} index={i} />
+            <ProblemCard key={p.id} problem={p} index={i} acMap={acMap} onSolve={handleSolve} />
           ))}
         </div>
       ) : (
@@ -336,7 +401,7 @@ export default function LeetCodeHub() {
             <span className="shrink-0 w-12" />
           </div>
           {filtered.map((p, i) => (
-            <ProblemRow key={p.id} problem={p} index={i} />
+            <ProblemRow key={p.id} problem={p} index={i} acMap={acMap} onSolve={handleSolve} />
           ))}
         </div>
       )}

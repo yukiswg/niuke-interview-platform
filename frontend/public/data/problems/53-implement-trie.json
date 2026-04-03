@@ -1,0 +1,47 @@
+{
+  "id": 53,
+  "title": "Implement Trie (Prefix Tree)",
+  "titleZh": "实现 Trie (前缀树)",
+  "slug": "implement-trie",
+  "difficulty": "Medium",
+  "topics": ["设计", "字符串"],
+  "description": "## 实现 Trie (前缀树)\n\n**Trie**（发音类似 \"try\"）或者说**前缀树**是一种树形数据结构，用于高效地存储和检索字符串数据集中的键。这一数据结构有相当多的应用情景，例如自动补完和拼写检查。\n\n请你实现 Trie 类：\n\n- `Trie()` 初始化前缀树对象。\n- `void insert(String word)` 向前缀树中插入字符串 `word`。\n- `boolean search(String word)` 如果字符串 `word` 在前缀树中，返回 `true`；否则，返回 `false`。\n- `boolean startsWith(String prefix)` 如果之前已经插入的字符串 `word` 的前缀之一为 `prefix`，返回 `true`；否则，返回 `false`。\n\n**提示：**\n- 1 <= word.length, prefix.length <= 2000\n- word 和 prefix 仅由小写英文字母组成\n- insert、search 和 startsWith 调用次数总计不超过 3 * 10^4 次",
+  "inputFormat": "第一行一个整数 n，表示操作次数。\n接下来 n 行，每行一个操作：\n- insert word\n- search word\n- startsWith prefix",
+  "outputFormat": "对于每个 search 和 startsWith 操作，输出一行 true 或 false。",
+  "examples": [
+    {
+      "input": "7\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\nstartsWith ap",
+      "output": "true\nfalse\ntrue\ntrue\ntrue",
+      "explanation": "插入 apple 后搜索 apple 返回 true，搜索 app 返回 false（未完整插入），但 startsWith app 返回 true。插入 app 后搜索 app 返回 true。"
+    }
+  ],
+  "testCases": [
+    {
+      "input": "7\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\nstartsWith ap",
+      "output": "true\nfalse\ntrue\ntrue\ntrue"
+    },
+    {
+      "input": "5\ninsert hello\ninsert help\nsearch hell\nstartsWith hel\nsearch help",
+      "output": "false\ntrue\ntrue"
+    },
+    {
+      "input": "4\ninsert a\nsearch a\nstartsWith a\nsearch b",
+      "output": "true\ntrue\nfalse"
+    },
+    {
+      "input": "6\ninsert abc\ninsert ab\nsearch abc\nsearch ab\nsearch a\nstartsWith a",
+      "output": "true\ntrue\nfalse\ntrue"
+    }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    # 在此实现 Trie 并处理操作\n    \n    for _ in range(n):\n        line = input().split()\n        op = line[0]\n        arg = line[1]\n        # 处理 insert / search / startsWith\n        pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "Trie 的每个节点包含一个字典（或数组）存储子节点，以及一个标记表示是否为单词结尾。",
+    "insert 沿着字符逐层创建节点，最后标记结尾。",
+    "search 需要检查路径存在且最后节点标记为结尾；startsWith 只需检查路径存在。"
+  ],
+  "solutionCode": "import sys\n\nclass TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n    def insert(self, word):\n        node = self.root\n        for c in word:\n            if c not in node.children:\n                node.children[c] = TrieNode()\n            node = node.children[c]\n        node.is_end = True\n    def search(self, word):\n        node = self.root\n        for c in word:\n            if c not in node.children:\n                return False\n            node = node.children[c]\n        return node.is_end\n    def startsWith(self, prefix):\n        node = self.root\n        for c in prefix:\n            if c not in node.children:\n                return False\n            node = node.children[c]\n        return True\n\ndef solve():\n    n = int(input())\n    trie = Trie()\n    for _ in range(n):\n        line = input().split()\n        op = line[0]\n        arg = line[1]\n        if op == 'insert':\n            trie.insert(arg)\n        elif op == 'search':\n            print('true' if trie.search(arg) else 'false')\n        elif op == 'startsWith':\n            print('true' if trie.startsWith(arg) else 'false')\n\nsolve()"
+}

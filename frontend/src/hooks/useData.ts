@@ -1,52 +1,64 @@
-import { useState, useEffect } from 'react'
-import type { Question, PremiumQuestion, Experience, LeetCodeProblem, Stats } from '../types'
+import { useState, useEffect, useCallback } from 'react'
+import type { Question, PremiumQuestion, Experience, LeetCodeProblem, Stats, CanonicalQuestion } from '../types'
 
-async function fetchJSON<T>(path: string): Promise<T> {
-  const res = await fetch(path)
-  return res.json()
+function useFetch<T>(path: string, defaultValue: T) {
+  const [data, setData] = useState<T>(defaultValue)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const fetchData = useCallback(() => {
+    setLoading(true)
+    setError(null)
+    fetch(path)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`)
+        return res.json()
+      })
+      .then((d: T) => {
+        setData(d)
+        setLoading(false)
+      })
+      .catch((err: Error) => {
+        setError(err.message)
+        setLoading(false)
+      })
+  }, [path])
+
+  useEffect(() => {
+    fetchData()
+  }, [fetchData])
+
+  const retry = useCallback(() => {
+    fetchData()
+  }, [fetchData])
+
+  return { data, loading, error, retry }
 }
 
 export function useQuestions() {
-  const [data, setData] = useState<Question[]>([])
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    fetchJSON<Question[]>('/data/questions.json').then(d => { setData(d); setLoading(false) })
-  }, [])
-  return { data, loading }
+  return useFetch<Question[]>('/data/questions.json', [])
 }
 
 export function usePremium() {
-  const [data, setData] = useState<PremiumQuestion[]>([])
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    fetchJSON<PremiumQuestion[]>('/data/premium.json').then(d => { setData(d); setLoading(false) })
-  }, [])
-  return { data, loading }
+  return useFetch<PremiumQuestion[]>('/data/premium.json', [])
 }
 
 export function useExperiences() {
-  const [data, setData] = useState<Experience[]>([])
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    fetchJSON<Experience[]>('/data/experiences.json').then(d => { setData(d); setLoading(false) })
-  }, [])
-  return { data, loading }
+  return useFetch<Experience[]>('/data/experiences.json', [])
 }
 
 export function useLeetCode() {
-  const [data, setData] = useState<LeetCodeProblem[]>([])
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    fetchJSON<LeetCodeProblem[]>('/data/leetcode.json').then(d => { setData(d); setLoading(false) })
-  }, [])
-  return { data, loading }
+  return useFetch<LeetCodeProblem[]>('/data/leetcode.json', [])
 }
 
 export function useStats() {
-  const [data, setData] = useState<Stats | null>(null)
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    fetchJSON<Stats>('/data/stats.json').then(d => { setData(d); setLoading(false) })
-  }, [])
-  return { data, loading }
+  return useFetch<Stats | null>('/data/stats.json', null)
+}
+
+export function useProblemIndex() {
+  return useFetch<{ id: number; slug: string; title: string; titleZh: string; difficulty: string; topics: string[] }[]>('/data/problems/index.json', [])
+}
+
+export function useCanonicalQuestions() {
+  return useFetch<CanonicalQuestion[]>('/data/knowledge/canonical_questions.json', [])
 }

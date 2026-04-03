@@ -1,0 +1,40 @@
+{
+  "id": 21,
+  "title": "Group Anagrams",
+  "titleZh": "字母异位词分组",
+  "slug": "group-anagrams",
+  "difficulty": "Medium",
+  "topics": ["哈希表", "字符串", "排序"],
+  "description": "## 字母异位词分组\n\n给你一个字符串数组，请你将**字母异位词**组合在一起。可以按任意顺序返回结果列表。\n\n**字母异位词**是由重新排列源单词的所有字母得到的一个新单词。\n\n**示例 1：**\n```\n输入：strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\n输出：[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]\n```\n\n**示例 2：**\n```\n输入：strs = [\"\"]\n输出：[[\"\"]]\n```\n\n**提示：**\n- `1 <= strs.length <= 10^4`\n- `0 <= strs[i].length <= 100`\n- `strs[i]` 仅包含小写字母",
+  "inputFormat": "第一行包含一个整数 n，表示字符串数组的长度。\n接下来 n 行，每行一个字符串。",
+  "outputFormat": "输出若干行，每行表示一个分组，组内单词用空格分隔，按字典序排列。\n各组按每组第一个单词的字典序排列。",
+  "examples": [
+    {
+      "input": "6\neat\ntea\ntan\nate\nnat\nbat",
+      "output": "ate eat tea\nnat tan\nbat",
+      "explanation": "\"eat\"、\"tea\"、\"ate\" 互为字母异位词；\"tan\"、\"nat\" 互为字母异位词；\"bat\" 没有字母异位词。"
+    },
+    {
+      "input": "1\n(empty)",
+      "output": "(empty)",
+      "explanation": "空字符串自成一组。注意：(empty) 代表空字符串。"
+    }
+  ],
+  "testCases": [
+    { "input": "6\neat\ntea\ntan\nate\nnat\nbat", "output": "ate eat tea\nbat\nnat tan" },
+    { "input": "1\n ", "output": " " },
+    { "input": "3\na\nb\na", "output": "a a\nb" },
+    { "input": "4\nab\nba\ncd\ndc", "output": "ab ba\ncd dc" },
+    { "input": "1\nabc", "output": "abc" }
+  ],
+  "template": "import sys\nfrom collections import defaultdict\n\ndef solve():\n    n = int(input())\n    strs = []\n    for _ in range(n):\n        strs.append(input().strip())\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "将每个字符串排序后作为哈希表的键。",
+    "字母异位词排序后结果相同。"
+  ],
+  "solutionCode": "import sys\nfrom collections import defaultdict\n\ndef solve():\n    n = int(input())\n    strs = []\n    for _ in range(n):\n        strs.append(input().strip())\n    groups = defaultdict(list)\n    for s in strs:\n        key = ''.join(sorted(s))\n        groups[key].append(s)\n    result = []\n    for key in groups:\n        group = sorted(groups[key])\n        result.append(group)\n    result.sort(key=lambda x: x[0])\n    for group in result:\n        print(' '.join(group))\n\nsolve()"
+}

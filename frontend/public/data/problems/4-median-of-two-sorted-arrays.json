@@ -1,0 +1,41 @@
+{
+  "id": 4,
+  "title": "Median of Two Sorted Arrays",
+  "titleZh": "寻找两个正序数组的中位数",
+  "slug": "median-of-two-sorted-arrays",
+  "difficulty": "Hard",
+  "topics": ["数组", "二分查找", "分治"],
+  "description": "## 寻找两个正序数组的中位数\n\n给定两个大小分别为 `m` 和 `n` 的正序（从小到大）数组 `nums1` 和 `nums2`。请你找出并返回这两个正序数组的**中位数**。\n\n算法的时间复杂度应该为 `O(log(m+n))`。",
+  "inputFormat": "第一行包含一个整数 m，表示第一个数组的长度。\n第二行包含 m 个整数，表示数组 nums1 的元素（如果 m 为 0 则该行为空行）。\n第三行包含一个整数 n，表示第二个数组的长度。\n第四行包含 n 个整数，表示数组 nums2 的元素。",
+  "outputFormat": "输出一个浮点数，表示中位数，保留一位小数。",
+  "examples": [
+    {
+      "input": "2\n1 3\n1\n2",
+      "output": "2.0",
+      "explanation": "合并数组为 [1, 2, 3]，中位数为 2.0。"
+    },
+    {
+      "input": "2\n1 2\n2\n3 4",
+      "output": "2.5",
+      "explanation": "合并数组为 [1, 2, 3, 4]，中位数为 (2 + 3) / 2 = 2.5。"
+    }
+  ],
+  "testCases": [
+    { "input": "2\n1 3\n1\n2", "output": "2.0" },
+    { "input": "2\n1 2\n2\n3 4", "output": "2.5" },
+    { "input": "0\n\n1\n1", "output": "1.0" },
+    { "input": "1\n2\n0\n\n", "output": "2.0" },
+    { "input": "3\n1 2 3\n3\n4 5 6", "output": "3.5" },
+    { "input": "1\n1\n1\n1", "output": "1.0" }
+  ],
+  "template": "import sys\n\ndef solve():\n    m = int(input())\n    nums1 = list(map(int, input().split())) if m > 0 else []\n    n = int(input())\n    nums2 = list(map(int, input().split())) if n > 0 else []\n    # 在此编写你的代码\n    \n    # 输出中位数，保留一位小数\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以将问题转化为在两个有序数组中找第 k 小的数。",
+    "使用二分查找在较短的数组上进行分割。"
+  ],
+  "solutionCode": "def solve():\n    m = int(input())\n    line1 = input().strip()\n    nums1 = list(map(int, line1.split())) if line1 else []\n    n = int(input())\n    line2 = input().strip()\n    nums2 = list(map(int, line2.split())) if line2 else []\n    merged = sorted(nums1 + nums2)\n    total = len(merged)\n    if total % 2 == 1:\n        print(f\"{merged[total // 2]:.1f}\")\n    else:\n        print(f\"{(merged[total // 2 - 1] + merged[total // 2]) / 2:.1f}\")\n\nsolve()"
+}

@@ -1,0 +1,42 @@
+{
+  "id": 5,
+  "title": "Longest Palindromic Substring",
+  "titleZh": "最长回文子串",
+  "slug": "longest-palindromic-substring",
+  "difficulty": "Medium",
+  "topics": ["字符串", "动态规划"],
+  "description": "## 最长回文子串\n\n给你一个字符串 `s`，找到 `s` 中最长的回文子串。\n\n如果有多个答案，返回任意一个即可。",
+  "inputFormat": "一行，包含一个字符串 s（仅由小写英文字母组成，长度不超过 1000）。",
+  "outputFormat": "输出一行，包含最长的回文子串。如果有多个，输出任意一个。",
+  "examples": [
+    {
+      "input": "babad",
+      "output": "bab",
+      "explanation": "\"bab\" 是最长回文子串，\"aba\" 也是有效答案。"
+    },
+    {
+      "input": "cbbd",
+      "output": "bb",
+      "explanation": "\"bb\" 是最长回文子串。"
+    }
+  ],
+  "testCases": [
+    { "input": "babad", "output": "bab" },
+    { "input": "cbbd", "output": "bb" },
+    { "input": "a", "output": "a" },
+    { "input": "ac", "output": "a" },
+    { "input": "racecar", "output": "racecar" },
+    { "input": "aacabdkacaa", "output": "aca" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input()\n    # 在此编写你的代码\n    \n    # 输出最长回文子串\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true,
+    "multipleAnswers": true
+  },
+  "hints": [
+    "尝试从每个字符（或每对相邻字符）向两边扩展。",
+    "也可以使用动态规划，dp[i][j] 表示 s[i..j] 是否为回文。"
+  ],
+  "solutionCode": "def solve():\n    s = input()\n    if not s:\n        print(\"\")\n        return\n    start, max_len = 0, 1\n    def expand(l, r):\n        nonlocal start, max_len\n        while l >= 0 and r < len(s) and s[l] == s[r]:\n            if r - l + 1 > max_len:\n                start = l\n                max_len = r - l + 1\n            l -= 1\n            r += 1\n    for i in range(len(s)):\n        expand(i, i)\n        expand(i, i + 1)\n    print(s[start:start + max_len])\n\nsolve()"
+}

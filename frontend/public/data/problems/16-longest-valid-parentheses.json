@@ -1,0 +1,46 @@
+{
+  "id": 16,
+  "title": "Longest Valid Parentheses",
+  "titleZh": "最长有效括号",
+  "slug": "longest-valid-parentheses",
+  "difficulty": "Hard",
+  "topics": ["字符串", "动态规划", "栈"],
+  "description": "## 最长有效括号\n\n给你一个只包含 `'('` 和 `')'` 的字符串，找出最长有效（格式正确且连续）括号子串的长度。",
+  "inputFormat": "一行，包含一个括号字符串 s（仅由 '(' 和 ')' 组成）。",
+  "outputFormat": "输出一个整数，表示最长有效括号子串的长度。",
+  "examples": [
+    {
+      "input": "(()",
+      "output": "2",
+      "explanation": "最长有效括号子串是 \"()\"，长度为 2。"
+    },
+    {
+      "input": ")()())",
+      "output": "4",
+      "explanation": "最长有效括号子串是 \"()()\"，长度为 4。"
+    },
+    {
+      "input": "",
+      "output": "0",
+      "explanation": "空字符串，长度为 0。"
+    }
+  ],
+  "testCases": [
+    { "input": "(()", "output": "2" },
+    { "input": ")()())", "output": "4" },
+    { "input": "\n", "output": "0" },
+    { "input": "()()", "output": "4" },
+    { "input": "(()()", "output": "4" },
+    { "input": "()(())", "output": "6" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input().strip()\n    # 在此编写你的代码\n    \n    # 输出最长有效括号子串的长度\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用栈来追踪括号的下标。",
+    "栈底元素表示当前有效子串的起始位置前一个位置。"
+  ],
+  "solutionCode": "def solve():\n    s = input().strip()\n    stack = [-1]\n    ans = 0\n    for i, c in enumerate(s):\n        if c == '(':\n            stack.append(i)\n        else:\n            stack.pop()\n            if not stack:\n                stack.append(i)\n            else:\n                ans = max(ans, i - stack[-1])\n    print(ans)\n\nsolve()"
+}

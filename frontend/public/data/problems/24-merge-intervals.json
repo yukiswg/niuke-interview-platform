@@ -1,0 +1,40 @@
+{
+  "id": 24,
+  "title": "Merge Intervals",
+  "titleZh": "合并区间",
+  "slug": "merge-intervals",
+  "difficulty": "Medium",
+  "topics": ["数组", "排序"],
+  "description": "## 合并区间\n\n以数组 `intervals` 表示若干个区间的集合，其中单个区间为 `intervals[i] = [starti, endi]`。请你合并所有重叠的区间，并返回一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间。\n\n**示例 1：**\n```\n输入：intervals = [[1,3],[2,6],[8,10],[15,18]]\n输出：[[1,6],[8,10],[15,18]]\n解释：区间 [1,3] 和 [2,6] 重叠，将它们合并为 [1,6]。\n```\n\n**示例 2：**\n```\n输入：intervals = [[1,4],[4,5]]\n输出：[[1,5]]\n解释：区间 [1,4] 和 [4,5] 可被视为重叠区间。\n```\n\n**提示：**\n- `1 <= intervals.length <= 10^4`\n- `intervals[i].length == 2`\n- `0 <= starti <= endi <= 10^4`",
+  "inputFormat": "第一行包含一个整数 n，表示区间个数。\n接下来 n 行，每行两个整数 start 和 end，表示一个区间。",
+  "outputFormat": "输出合并后的区间，每行两个整数，表示一个区间的起止。\n按起始位置升序排列。",
+  "examples": [
+    {
+      "input": "4\n1 3\n2 6\n8 10\n15 18",
+      "output": "1 6\n8 10\n15 18",
+      "explanation": "区间 [1,3] 和 [2,6] 重叠，合并为 [1,6]。"
+    },
+    {
+      "input": "2\n1 4\n4 5",
+      "output": "1 5",
+      "explanation": "区间 [1,4] 和 [4,5] 可视为重叠区间，合并为 [1,5]。"
+    }
+  ],
+  "testCases": [
+    { "input": "4\n1 3\n2 6\n8 10\n15 18", "output": "1 6\n8 10\n15 18" },
+    { "input": "2\n1 4\n4 5", "output": "1 5" },
+    { "input": "1\n1 1", "output": "1 1" },
+    { "input": "3\n1 10\n2 3\n4 5", "output": "1 10" },
+    { "input": "3\n1 2\n3 4\n5 6", "output": "1 2\n3 4\n5 6" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    intervals = []\n    for _ in range(n):\n        a, b = map(int, input().split())\n        intervals.append([a, b])\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "先按区间的起始位置排序。",
+    "遍历排序后的区间，如果当前区间与前一个重叠就合并。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    intervals = []\n    for _ in range(n):\n        a, b = map(int, input().split())\n        intervals.append([a, b])\n    intervals.sort()\n    merged = [intervals[0]]\n    for i in range(1, n):\n        if intervals[i][0] <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], intervals[i][1])\n        else:\n            merged.append(intervals[i])\n    for a, b in merged:\n        print(a, b)\n\nsolve()"
+}

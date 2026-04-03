@@ -1,0 +1,41 @@
+{
+  "id": 100,
+  "title": "Serialize and Deserialize Binary Tree",
+  "titleZh": "二叉树的序列化与反序列化",
+  "slug": "serialize-and-deserialize-binary-tree",
+  "difficulty": "Hard",
+  "topics": ["树", "设计", "BFS"],
+  "description": "## 二叉树的序列化与反序列化\n\n序列化是将一个数据结构或者对象转换为连续的比特位的操作，进而可以将转换后的数据存储在一个文件或者内存中，同时也可以通过网络传输到另一个计算机环境，采取相反方式重构得到原数据。\n\n请设计一个算法来实现二叉树的序列化与反序列化。这里不限定你的序列/反序列化算法执行逻辑，你只需要保证一个二叉树可以被序列化为一个字符串并且将这个字符串反序列化为原始的树结构。\n\n本题采用层序遍历格式，-1 表示 null 节点。你需要将输入的二叉树序列化为字符串，再反序列化为树，最后输出层序遍历结果。",
+  "inputFormat": "一行，包含空格分隔的整数，表示二叉树的层序遍历，-1 表示 null。",
+  "outputFormat": "输出一行，为反序列化后的二叉树的层序遍历（与输入格式相同），末尾的 null 省略。",
+  "examples": [
+    {
+      "input": "1 2 3 -1 -1 4 5",
+      "output": "1 2 3 -1 -1 4 5",
+      "explanation": "将树序列化为字符串，再反序列化回来，层序遍历结果应与输入一致。"
+    },
+    {
+      "input": "-1",
+      "output": "",
+      "explanation": "空树的序列化和反序列化。"
+    }
+  ],
+  "testCases": [
+    { "input": "1 2 3 -1 -1 4 5", "output": "1 2 3 -1 -1 4 5" },
+    { "input": "-1", "output": "" },
+    { "input": "1", "output": "1" },
+    { "input": "1 2 -1 3", "output": "1 2 -1 3" },
+    { "input": "5 4 7 3 -1 2 -1 -1 -1 9", "output": "5 4 7 3 -1 2 -1 -1 -1 9" },
+    { "input": "1 -1 2 -1 3 -1 4", "output": "1 -1 2 -1 3 -1 4" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\nclass Codec:\n    def serialize(self, root):\n        \"\"\"Encodes a tree to a single string.\"\"\"\n        # 在此编写你的代码\n        pass\n\n    def deserialize(self, data):\n        \"\"\"Decodes your encoded data to tree.\"\"\"\n        # 在此编写你的代码\n        pass\n\ndef tree_to_list(root):\n    if not root: return []\n    result = []; q = deque([root])\n    while q:\n        node = q.popleft()\n        if node:\n            result.append(node.val); q.append(node.left); q.append(node.right)\n        else:\n            result.append(-1)\n    while result and result[-1] == -1: result.pop()\n    return result\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    codec = Codec()\n    serialized = codec.serialize(root)\n    deserialized = codec.deserialize(serialized)\n    result = tree_to_list(deserialized)\n    print(' '.join(map(str, result)))\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以使用层序遍历（BFS）进行序列化，用特殊标记表示 null 节点。",
+    "反序列化时也使用 BFS，按层重建树的结构。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\nclass Codec:\n    def serialize(self, root):\n        if not root:\n            return ''\n        result = []\n        q = deque([root])\n        while q:\n            node = q.popleft()\n            if node:\n                result.append(str(node.val))\n                q.append(node.left)\n                q.append(node.right)\n            else:\n                result.append('null')\n        while result and result[-1] == 'null':\n            result.pop()\n        return ','.join(result)\n\n    def deserialize(self, data):\n        if not data:\n            return None\n        vals = data.split(',')\n        root = TreeNode(int(vals[0]))\n        q = deque([root])\n        i = 1\n        while q and i < len(vals):\n            node = q.popleft()\n            if i < len(vals) and vals[i] != 'null':\n                node.left = TreeNode(int(vals[i]))\n                q.append(node.left)\n            i += 1\n            if i < len(vals) and vals[i] != 'null':\n                node.right = TreeNode(int(vals[i]))\n                q.append(node.right)\n            i += 1\n        return root\n\ndef tree_to_list(root):\n    if not root: return []\n    result = []; q = deque([root])\n    while q:\n        node = q.popleft()\n        if node:\n            result.append(node.val); q.append(node.left); q.append(node.right)\n        else:\n            result.append(-1)\n    while result and result[-1] == -1: result.pop()\n    return result\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    codec = Codec()\n    serialized = codec.serialize(root)\n    deserialized = codec.deserialize(serialized)\n    result = tree_to_list(deserialized)\n    print(' '.join(map(str, result)))\n\nsolve()"
+}

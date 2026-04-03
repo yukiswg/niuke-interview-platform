@@ -1,0 +1,46 @@
+{
+  "id": 10,
+  "title": "Remove Nth Node From End of List",
+  "titleZh": "删除链表的倒数第N个节点",
+  "slug": "remove-nth-node-from-end-of-list",
+  "difficulty": "Medium",
+  "topics": ["链表", "双指针"],
+  "description": "## 删除链表的倒数第N个节点\n\n给你一个链表，删除链表的倒数第 `n` 个结点，并且返回链表的头结点。\n\n**ACM格式说明**：链表用空格分隔的数字序列表示。",
+  "inputFormat": "第一行包含两个整数 len 和 n，分别表示链表长度和要删除的倒数第 n 个节点。\n第二行包含 len 个整数，表示链表的元素。",
+  "outputFormat": "输出一行，包含删除后的链表元素，用空格分隔。\n如果链表为空，输出空行。",
+  "examples": [
+    {
+      "input": "5 2\n1 2 3 4 5",
+      "output": "1 2 3 5",
+      "explanation": "删除倒数第 2 个节点（值为4），链表变为 1->2->3->5。"
+    },
+    {
+      "input": "1 1\n1",
+      "output": "",
+      "explanation": "删除唯一的节点后，链表为空。"
+    },
+    {
+      "input": "2 1\n1 2",
+      "output": "1",
+      "explanation": "删除倒数第 1 个节点（值为2），链表变为 1。"
+    }
+  ],
+  "testCases": [
+    { "input": "5 2\n1 2 3 4 5", "output": "1 2 3 5" },
+    { "input": "1 1\n1", "output": "" },
+    { "input": "2 1\n1 2", "output": "1" },
+    { "input": "2 2\n1 2", "output": "2" },
+    { "input": "3 3\n7 8 9", "output": "8 9" },
+    { "input": "4 2\n10 20 30 40", "output": "10 20 40" }
+  ],
+  "template": "import sys\n\ndef solve():\n    length, n = map(int, input().split())\n    nodes = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    # 输出删除后的链表元素，空格分隔\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用双指针，让快指针先走 n 步，然后快慢指针一起走。",
+    "注意处理删除头节点的情况。"
+  ],
+  "solutionCode": "def solve():\n    length, n = map(int, input().split())\n    nodes = list(map(int, input().split()))\n    idx = length - n\n    nodes.pop(idx)\n    if nodes:\n        print(' '.join(map(str, nodes)))\n    else:\n        print(\"\")\n\nsolve()"
+}

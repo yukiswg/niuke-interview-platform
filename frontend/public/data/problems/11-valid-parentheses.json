@@ -1,0 +1,46 @@
+{
+  "id": 11,
+  "title": "Valid Parentheses",
+  "titleZh": "有效的括号",
+  "slug": "valid-parentheses",
+  "difficulty": "Easy",
+  "topics": ["栈", "字符串"],
+  "description": "## 有效的括号\n\n给定一个只包括 `'('`，`')'`，`'{'`，`'}'`，`'['`，`']'` 的字符串 `s`，判断字符串是否有效。\n\n有效字符串需满足：\n\n1. 左括号必须用相同类型的右括号闭合。\n2. 左括号必须以正确的顺序闭合。\n3. 每个右括号都有一个对应的相同类型的左括号。",
+  "inputFormat": "一行，包含一个括号字符串 s。",
+  "outputFormat": "输出 true 或 false。",
+  "examples": [
+    {
+      "input": "()",
+      "output": "true",
+      "explanation": "一对圆括号，有效。"
+    },
+    {
+      "input": "()[]{}",
+      "output": "true",
+      "explanation": "三种括号各一对，有效。"
+    },
+    {
+      "input": "(]",
+      "output": "false",
+      "explanation": "圆括号和方括号不匹配。"
+    }
+  ],
+  "testCases": [
+    { "input": "()", "output": "true" },
+    { "input": "()[]{}", "output": "true" },
+    { "input": "(]", "output": "false" },
+    { "input": "([)]", "output": "false" },
+    { "input": "{[]}", "output": "true" },
+    { "input": "\n", "output": "true" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input().strip()\n    # 在此编写你的代码\n    \n    # 输出 true 或 false\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用栈来匹配括号。",
+    "遇到左括号入栈，遇到右括号检查栈顶是否匹配。"
+  ],
+  "solutionCode": "def solve():\n    s = input().strip()\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    for c in s:\n        if c in mapping:\n            if not stack or stack[-1] != mapping[c]:\n                print(\"false\")\n                return\n            stack.pop()\n        else:\n            stack.append(c)\n    print(\"true\" if not stack else \"false\")\n\nsolve()"
+}

@@ -1,0 +1,47 @@
+{
+  "id": 70,
+  "title": "Decode String",
+  "titleZh": "字符串解码",
+  "slug": "decode-string",
+  "difficulty": "Medium",
+  "topics": ["栈", "字符串", "递归"],
+  "description": "## 字符串解码\n\n给定一个经过编码的字符串，返回它解码后的字符串。\n\n编码规则为: `k[encoded_string]`，表示其中方括号内部的 `encoded_string` 正好重复 `k` 次。注意 `k` 保证为正整数。\n\n你可以认为输入字符串总是有效的；输入字符串中没有额外的空格，且输入的方括号总是符合格式要求的。\n\n此外，你可以认为原始数据不包含数字，所有的数字只表示重复的次数 `k`，例如不会出现像 `3a` 或 `2[4]` 的输入。\n\n**示例 1：**\n- 输入：s = \"3[a]2[bc]\"\n- 输出：\"aaabcbc\"\n\n**示例 2：**\n- 输入：s = \"3[a2[c]]\"\n- 输出：\"accaccacc\"\n\n**示例 3：**\n- 输入：s = \"2[abc]3[cd]ef\"\n- 输出：\"abcabccdcdcdef\"\n\n**提示：**\n- 1 <= s.length <= 30\n- s 由小写英文字母、数字和方括号 '[]' 组成",
+  "inputFormat": "一行字符串 s。",
+  "outputFormat": "一行字符串，表示解码后的结果。",
+  "examples": [
+    {
+      "input": "3[a]2[bc]",
+      "output": "aaabcbc",
+      "explanation": "3[a] 展开为 aaa，2[bc] 展开为 bcbc，拼接得 aaabcbc。"
+    },
+    {
+      "input": "3[a2[c]]",
+      "output": "accaccacc",
+      "explanation": "内层 2[c] 展开为 cc，外层 3[acc] 展开为 accaccacc。"
+    },
+    {
+      "input": "2[abc]3[cd]ef",
+      "output": "abcabccdcdcdef",
+      "explanation": "2[abc] 展开为 abcabc，3[cd] 展开为 cdcdcd，拼接 ef。"
+    }
+  ],
+  "testCases": [
+    { "input": "3[a]2[bc]", "output": "aaabcbc" },
+    { "input": "3[a2[c]]", "output": "accaccacc" },
+    { "input": "2[abc]3[cd]ef", "output": "abcabccdcdcdef" },
+    { "input": "abc", "output": "abc" },
+    { "input": "10[a]", "output": "aaaaaaaaaa" },
+    { "input": "2[a2[b3[c]]]", "output": "abcccbcccabcccbccc" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input().strip()\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用栈来处理嵌套结构。",
+    "遇到 '[' 时将当前字符串和数字压栈，遇到 ']' 时弹栈并重复拼接。",
+    "也可以用递归来解决。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    s = input().strip()\n    stack = []\n    cur_str = ''\n    cur_num = 0\n    for c in s:\n        if c.isdigit():\n            cur_num = cur_num * 10 + int(c)\n        elif c == '[':\n            stack.append((cur_str, cur_num))\n            cur_str = ''\n            cur_num = 0\n        elif c == ']':\n            prev_str, num = stack.pop()\n            cur_str = prev_str + cur_str * num\n        else:\n            cur_str += c\n    print(cur_str)\n\nsolve()"
+}

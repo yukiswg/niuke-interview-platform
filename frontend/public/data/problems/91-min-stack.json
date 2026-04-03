@@ -1,0 +1,35 @@
+{
+  "id": 91,
+  "title": "Min Stack",
+  "titleZh": "最小栈",
+  "slug": "min-stack",
+  "difficulty": "Medium",
+  "topics": ["栈", "设计"],
+  "description": "## 最小栈\n\n设计一个支持 `push`、`pop`、`top` 操作，并能在常数时间内检索到最小元素的栈。\n\n实现 `MinStack` 类：\n\n- `MinStack()` 初始化堆栈对象。\n- `void push(int val)` 将元素 val 推入堆栈。\n- `void pop()` 删除堆栈顶部的元素。\n- `int top()` 获取堆栈顶部的元素。\n- `int getMin()` 获取堆栈中的最小元素。",
+  "inputFormat": "第一行包含一个整数 q，表示操作数。\n接下来 q 行，每行一个操作：\n- push val：将 val 压入栈\n- pop：弹出栈顶元素\n- top：获取栈顶元素\n- getMin：获取栈中最小元素",
+  "outputFormat": "对于每个 top 和 getMin 操作，输出一行结果。",
+  "examples": [
+    {
+      "input": "7\npush -2\npush 0\npush -3\ngetMin\npop\ntop\ngetMin",
+      "output": "-3\n0\n-2",
+      "explanation": "MinStack minStack = new MinStack();\nminStack.push(-2);\nminStack.push(0);\nminStack.push(-3);\nminStack.getMin(); --> 返回 -3\nminStack.pop();\nminStack.top();    --> 返回 0\nminStack.getMin(); --> 返回 -2"
+    }
+  ],
+  "testCases": [
+    { "input": "7\npush -2\npush 0\npush -3\ngetMin\npop\ntop\ngetMin", "output": "-3\n0\n-2" },
+    { "input": "5\npush 1\npush 2\ntop\ngetMin\npop", "output": "2\n1" },
+    { "input": "6\npush 5\npush 3\npush 7\ngetMin\npop\ngetMin", "output": "3\n3" },
+    { "input": "8\npush 2\npush 2\npush 1\ngetMin\npop\ngetMin\npop\ngetMin", "output": "1\n2\n2" },
+    { "input": "4\npush 0\ngetMin\ntop\npop", "output": "0\n0" }
+  ],
+  "template": "import sys\n\nclass MinStack:\n    def __init__(self):\n        # 在此初始化你的数据结构\n        pass\n\n    def push(self, val):\n        pass\n\n    def pop(self):\n        pass\n\n    def top(self):\n        pass\n\n    def getMin(self):\n        pass\n\ndef solve():\n    q = int(input())\n    stack = MinStack()\n    results = []\n    for _ in range(q):\n        line = input().split()\n        op = line[0]\n        if op == 'push':\n            stack.push(int(line[1]))\n        elif op == 'pop':\n            stack.pop()\n        elif op == 'top':\n            results.append(str(stack.top()))\n        elif op == 'getMin':\n            results.append(str(stack.getMin()))\n    print('\\n'.join(results))\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用辅助栈来同步记录当前的最小值。",
+    "每次 push 时，辅助栈压入当前最小值；pop 时辅助栈也同步弹出。"
+  ],
+  "solutionCode": "import sys\n\nclass MinStack:\n    def __init__(self):\n        self.stack = []\n        self.min_stack = []\n\n    def push(self, val):\n        self.stack.append(val)\n        if not self.min_stack or val <= self.min_stack[-1]:\n            self.min_stack.append(val)\n        else:\n            self.min_stack.append(self.min_stack[-1])\n\n    def pop(self):\n        self.stack.pop()\n        self.min_stack.pop()\n\n    def top(self):\n        return self.stack[-1]\n\n    def getMin(self):\n        return self.min_stack[-1]\n\ndef solve():\n    q = int(input())\n    stack = MinStack()\n    results = []\n    for _ in range(q):\n        line = input().split()\n        op = line[0]\n        if op == 'push':\n            stack.push(int(line[1]))\n        elif op == 'pop':\n            stack.pop()\n        elif op == 'top':\n            results.append(str(stack.top()))\n        elif op == 'getMin':\n            results.append(str(stack.getMin()))\n    print('\\n'.join(results))\n\nsolve()"
+}

@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { usePremium } from '../hooks/useData'
 import type { PremiumQuestion } from '../types'
+import MathText from '../components/MathText'
 
 const DIFFICULTY_STYLE: Record<string, { bg: string; text: string; label: string }> = {
   easy: { bg: 'bg-emerald-500/20', text: 'text-emerald-400', label: '简单' },
@@ -75,11 +76,11 @@ function PremiumCard({ q }: { q: PremiumQuestion }) {
 
           {/* Subcategory */}
           <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-primary/15 text-primary-light border border-primary/20">
-            {q.subcategory}
+            {q.category}
           </span>
 
           {/* Companies */}
-          {q.companies.slice(0, 3).map(c => (
+          {q.sourceCompanies.slice(0, 3).map(c => (
             <span
               key={c}
               className="px-2.5 py-1 rounded-md text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/20"
@@ -87,8 +88,8 @@ function PremiumCard({ q }: { q: PremiumQuestion }) {
               {c}
             </span>
           ))}
-          {q.companies.length > 3 && (
-            <span className="text-xs text-text-muted">+{q.companies.length - 3}</span>
+          {q.sourceCompanies.length > 3 && (
+            <span className="text-xs text-text-muted">+{q.sourceCompanies.length - 3}</span>
           )}
         </div>
 
@@ -99,11 +100,11 @@ function PremiumCard({ q }: { q: PremiumQuestion }) {
       {open && (
         <div className="border-t border-border/50 p-5 space-y-5 animate-in">
           {/* Answer */}
-          {q.answer && (
+          {q.detailedAnswer && (
             <div>
               <h4 className="text-xs font-semibold text-primary-light uppercase tracking-wide mb-2">详细答案</h4>
               <div className="text-sm text-text/90 leading-relaxed whitespace-pre-wrap bg-surface/30 rounded-lg p-4 border border-border/30">
-                {q.answer}
+                <MathText text={q.detailedAnswer} />
               </div>
             </div>
           )}
@@ -116,7 +117,7 @@ function PremiumCard({ q }: { q: PremiumQuestion }) {
                 {q.keyPoints.map((point, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-text/85">
                     <span className="text-primary-light mt-0.5 shrink-0">*</span>
-                    {point}
+                    <MathText text={point} />
                   </li>
                 ))}
               </ul>
@@ -138,17 +139,17 @@ function PremiumCard({ q }: { q: PremiumQuestion }) {
             <div>
               <h4 className="text-xs font-semibold text-primary-light uppercase tracking-wide mb-2">面试技巧</h4>
               <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-4 text-sm text-amber-200/90 leading-relaxed">
-                {q.tips}
+                <MathText text={q.tips} />
               </div>
             </div>
           )}
 
           {/* Follow-ups */}
-          {q.followUps.length > 0 && (
+          {q.followUpQuestions.length > 0 && (
             <div>
               <h4 className="text-xs font-semibold text-primary-light uppercase tracking-wide mb-2">常见追问</h4>
               <ul className="space-y-1.5">
-                {q.followUps.map((fu, i) => (
+                {q.followUpQuestions.map((fu, i) => (
                   <li key={i} className="text-sm text-text-muted flex items-start gap-2">
                     <span className="text-primary-light shrink-0">Q{i + 1}.</span>
                     {fu}
@@ -176,8 +177,9 @@ function PremiumCard({ q }: { q: PremiumQuestion }) {
 }
 
 export default function PremiumBank() {
-  const { data, loading } = usePremium()
+  const { data, loading, error, retry } = usePremium()
   const [activeCategory, setActiveCategory] = useState<string>('')
+  const [search, setSearch] = useState('')
 
   const categories = useMemo(() => {
     const cats = [...new Set(data.map(q => q.category))].filter(Boolean)
@@ -185,9 +187,20 @@ export default function PremiumBank() {
   }, [data])
 
   const filtered = useMemo(() => {
-    if (!activeCategory) return data
-    return data.filter(q => q.category === activeCategory)
-  }, [data, activeCategory])
+    let result = data
+    if (activeCategory) {
+      result = result.filter(q => q.category === activeCategory)
+    }
+    if (search.trim()) {
+      const kw = search.trim().toLowerCase()
+      result = result.filter(q =>
+        q.question.toLowerCase().includes(kw) ||
+        (q.detailedAnswer && q.detailedAnswer.toLowerCase().includes(kw)) ||
+        q.keyPoints.some(p => p.toLowerCase().includes(kw))
+      )
+    }
+    return result
+  }, [data, activeCategory, search])
 
   if (loading) {
     return (
@@ -207,12 +220,50 @@ export default function PremiumBank() {
     )
   }
 
+  if (error) {
+    return (
+      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center py-20">
+        <div className="glass rounded-2xl p-8 text-center max-w-md">
+          <p className="text-red-400 text-lg font-semibold mb-2">加载失败</p>
+          <p className="text-text-muted text-sm mb-4">{error}</p>
+          <button onClick={retry} className="px-4 py-2 rounded-lg bg-primary/20 text-primary-light hover:bg-primary/30 transition-colors text-sm font-medium">
+            重新加载
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
       <div>
         <h2 className="text-2xl font-bold gradient-text">精选 76 题</h2>
         <p className="text-text-muted text-sm mt-1">精心策划的高质量题目，附详细答案与面试技巧</p>
+      </div>
+
+      {/* Search */}
+      <div className="relative">
+        <svg
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          />
+        </svg>
+        <input
+          type="text"
+          placeholder="搜索题目、答案、关键点..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          className="w-full pl-11 pr-4 py-3 rounded-xl bg-surface/50 border border-border/50 text-text placeholder-text-muted text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+        />
       </div>
 
       {/* Category tabs */}

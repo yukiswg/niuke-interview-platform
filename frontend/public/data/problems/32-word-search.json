@@ -1,0 +1,45 @@
+{
+  "id": 32,
+  "title": "Word Search",
+  "titleZh": "单词搜索",
+  "slug": "word-search",
+  "difficulty": "Medium",
+  "topics": ["数组", "回溯"],
+  "description": "## 单词搜索\n\n给定一个 `m x n` 二维字符网格 `board` 和一个字符串单词 `word`。如果 `word` 存在于网格中，返回 `true`；否则，返回 `false`。\n\n单词必须按照字母顺序，通过相邻的单元格内的字母构成，其中「相邻」单元格是那些水平相邻或垂直相邻的单元格。同一个单元格内的字母不允许被重复使用。\n\n**示例 1：**\n```\n输入：board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"\n输出：true\n```\n\n**示例 2：**\n```\n输入：board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"SEE\"\n输出：true\n```\n\n**示例 3：**\n```\n输入：board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"\n输出：false\n```\n\n**提示：**\n- `m == board.length`\n- `n == board[i].length`\n- `1 <= m, n <= 6`\n- `1 <= word.length <= 15`\n- `board` 和 `word` 仅由大小写英文字母组成",
+  "inputFormat": "第一行包含两个整数 m 和 n，表示网格的行数和列数。\n接下来 m 行，每行一个长度为 n 的字符串，表示网格的一行。\n最后一行一个字符串，表示要搜索的单词。",
+  "outputFormat": "输出 true 或 false。",
+  "examples": [
+    {
+      "input": "3 4\nABCE\nSFCS\nADEE\nABCCED",
+      "output": "true",
+      "explanation": "可以在网格中找到路径 A->B->C->C->E->D。"
+    },
+    {
+      "input": "3 4\nABCE\nSFCS\nADEE\nSEE",
+      "output": "true",
+      "explanation": "可以在网格中找到路径 S->E->E。"
+    },
+    {
+      "input": "3 4\nABCE\nSFCS\nADEE\nABCB",
+      "output": "false",
+      "explanation": "无法在不重复使用单元格的情况下找到 ABCB。"
+    }
+  ],
+  "testCases": [
+    { "input": "3 4\nABCE\nSFCS\nADEE\nABCCED", "output": "true" },
+    { "input": "3 4\nABCE\nSFCS\nADEE\nSEE", "output": "true" },
+    { "input": "3 4\nABCE\nSFCS\nADEE\nABCB", "output": "false" },
+    { "input": "1 1\nA\nA", "output": "true" },
+    { "input": "1 1\nA\nB", "output": "false" }
+  ],
+  "template": "import sys\n\ndef solve():\n    m, n = map(int, input().split())\n    board = []\n    for _ in range(m):\n        board.append(list(input().strip()))\n    word = input().strip()\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用回溯法，从每个格子出发尝试匹配单词。",
+    "需要标记已访问的格子，避免重复使用。"
+  ],
+  "solutionCode": "def solve():\n    m, n = map(int, input().split())\n    board = []\n    for _ in range(m):\n        board.append(list(input().strip()))\n    word = input().strip()\n    \n    def dfs(i, j, k):\n        if k == len(word):\n            return True\n        if i < 0 or i >= m or j < 0 or j >= n or board[i][j] != word[k]:\n            return False\n        tmp = board[i][j]\n        board[i][j] = '#'\n        res = dfs(i+1,j,k+1) or dfs(i-1,j,k+1) or dfs(i,j+1,k+1) or dfs(i,j-1,k+1)\n        board[i][j] = tmp\n        return res\n    \n    for i in range(m):\n        for j in range(n):\n            if dfs(i, j, 0):\n                print('true')\n                return\n    print('false')\n\nsolve()"
+}

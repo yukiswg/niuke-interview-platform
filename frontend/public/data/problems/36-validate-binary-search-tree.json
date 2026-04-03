@@ -1,0 +1,40 @@
+{
+  "id": 36,
+  "title": "Validate Binary Search Tree",
+  "titleZh": "验证二叉搜索树",
+  "slug": "validate-binary-search-tree",
+  "difficulty": "Medium",
+  "topics": ["树", "递归"],
+  "description": "## 验证二叉搜索树\n\n给你一个二叉树的根节点 `root`，判断其是否是一个有效的二叉搜索树。\n\n有效二叉搜索树定义如下：\n- 节点的左子树只包含**小于**当前节点的数。\n- 节点的右子树只包含**大于**当前节点的数。\n- 所有左子树和右子树自身必须也是二叉搜索树。\n\n**示例 1：**\n```\n输入：root = [2,1,3]\n输出：true\n```\n\n**示例 2：**\n```\n输入：root = [5,1,4,-1,-1,3,6]\n输出：false\n解释：根节点的值是 5，但是右子节点的值是 4。\n```\n\n**提示：**\n- 树中节点数目范围在 `[1, 10^4]` 内\n- `-2^31 <= Node.val <= 2^31 - 1`",
+  "inputFormat": "一行空格分隔的整数，表示二叉树的层序遍历，-1 表示 null 节点。",
+  "outputFormat": "输出 true 或 false。",
+  "examples": [
+    {
+      "input": "2 1 3",
+      "output": "true",
+      "explanation": "左子节点 1 < 根节点 2 < 右子节点 3，是有效的 BST。"
+    },
+    {
+      "input": "5 1 4 -1 -1 3 6",
+      "output": "false",
+      "explanation": "右子节点 4 小于根节点 5，不满足 BST 性质。"
+    }
+  ],
+  "testCases": [
+    { "input": "2 1 3", "output": "true" },
+    { "input": "5 1 4 -1 -1 3 6", "output": "false" },
+    { "input": "1", "output": "true" },
+    { "input": "5 4 6 -1 -1 3 7", "output": "false" },
+    { "input": "2 2 2", "output": "false" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "中序遍历 BST 得到的是严格递增序列。",
+    "也可以递归检查每个节点是否在合法范围内。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1:\n        return None\n    root = TreeNode(vals[0])\n    queue = deque([root])\n    i = 1\n    while queue and i < len(vals):\n        node = queue.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    \n    def valid(node, lo, hi):\n        if not node:\n            return True\n        if node.val <= lo or node.val >= hi:\n            return False\n        return valid(node.left, lo, node.val) and valid(node.right, node.val, hi)\n    \n    print('true' if valid(root, float('-inf'), float('inf')) else 'false')\n\nsolve()"
+}

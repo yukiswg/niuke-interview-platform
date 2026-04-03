@@ -1,0 +1,41 @@
+{
+  "id": 83,
+  "title": "Perfect Squares",
+  "titleZh": "完全平方数",
+  "slug": "perfect-squares",
+  "difficulty": "Medium",
+  "topics": ["数学", "动态规划", "BFS"],
+  "description": "## 完全平方数\n\n给你一个整数 `n`，返回和为 `n` 的完全平方数的最少数量。\n\n**完全平方数**是一个整数，其值等于另一个整数的平方；换句话说，其值等于一个整数自乘的积。例如，`1`、`4`、`9` 和 `16` 都是完全平方数，而 `3` 和 `11` 不是。",
+  "inputFormat": "一行，包含一个正整数 n。",
+  "outputFormat": "输出一个整数，表示和为 n 的完全平方数的最少数量。",
+  "examples": [
+    {
+      "input": "12",
+      "output": "3",
+      "explanation": "12 = 4 + 4 + 4。"
+    },
+    {
+      "input": "13",
+      "output": "2",
+      "explanation": "13 = 4 + 9。"
+    }
+  ],
+  "testCases": [
+    { "input": "12", "output": "3" },
+    { "input": "13", "output": "2" },
+    { "input": "1", "output": "1" },
+    { "input": "4", "output": "1" },
+    { "input": "7", "output": "4" },
+    { "input": "100", "output": "1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用动态规划，dp[i] 表示和为 i 的完全平方数的最少数量。",
+    "dp[i] = min(dp[i - j*j] + 1)，其中 j*j <= i。"
+  ],
+  "solutionCode": "def solve():\n    n = int(input())\n    dp = [float('inf')] * (n + 1)\n    dp[0] = 0\n    for i in range(1, n + 1):\n        j = 1\n        while j * j <= i:\n            dp[i] = min(dp[i], dp[i - j * j] + 1)\n            j += 1\n    print(dp[n])\n\nsolve()"
+}

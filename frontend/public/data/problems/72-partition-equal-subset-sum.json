@@ -1,0 +1,42 @@
+{
+  "id": 72,
+  "title": "Partition Equal Subset Sum",
+  "titleZh": "分割等和子集",
+  "slug": "partition-equal-subset-sum",
+  "difficulty": "Medium",
+  "topics": ["数组", "动态规划"],
+  "description": "## 分割等和子集\n\n给你一个**只包含正整数**的**非空**数组 `nums`。请你判断是否可以将这个数组分割成两个子集，使得两个子集的元素和相等。\n\n**示例 1：**\n- 输入：nums = [1,5,11,5]\n- 输出：true\n- 解释：数组可以分割成 [1, 5, 5] 和 [11]。\n\n**示例 2：**\n- 输入：nums = [1,2,3,5]\n- 输出：false\n- 解释：数组不能分割成两个元素和相等的子集。\n\n**提示：**\n- 1 <= nums.length <= 200\n- 1 <= nums[i] <= 100",
+  "inputFormat": "第一行一个整数 n，表示数组长度。\n第二行 n 个整数，表示数组 nums。",
+  "outputFormat": "输出一行，true 或 false。",
+  "examples": [
+    {
+      "input": "4\n1 5 11 5",
+      "output": "true",
+      "explanation": "数组可以分割成 [1, 5, 5] 和 [11]，两个子集的和都为 11。"
+    },
+    {
+      "input": "4\n1 2 3 5",
+      "output": "false",
+      "explanation": "数组不能分割成两个元素和相等的子集。"
+    }
+  ],
+  "testCases": [
+    { "input": "4\n1 5 11 5", "output": "true" },
+    { "input": "4\n1 2 3 5", "output": "false" },
+    { "input": "1\n1", "output": "false" },
+    { "input": "2\n1 1", "output": "true" },
+    { "input": "5\n1 2 3 4 10", "output": "true" },
+    { "input": "3\n1 2 5", "output": "false" }
+  ],
+  "template": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "如果数组总和为奇数，不可能等分。",
+    "问题转化为：能否从数组中选出一些元素，使和恰好等于总和的一半。",
+    "这是经典的 0-1 背包问题。"
+  ],
+  "solutionCode": "import sys\n\ndef solve():\n    n = int(input())\n    nums = list(map(int, input().split()))\n    total = sum(nums)\n    if total % 2 != 0:\n        print('false')\n        return\n    target = total // 2\n    dp = [False] * (target + 1)\n    dp[0] = True\n    for num in nums:\n        for j in range(target, num - 1, -1):\n            dp[j] = dp[j] or dp[j - num]\n    print('true' if dp[target] else 'false')\n\nsolve()"
+}

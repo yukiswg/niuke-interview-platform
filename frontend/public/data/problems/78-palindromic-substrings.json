@@ -1,0 +1,41 @@
+{
+  "id": 78,
+  "title": "Palindromic Substrings",
+  "titleZh": "回文子串",
+  "slug": "palindromic-substrings",
+  "difficulty": "Medium",
+  "topics": ["字符串", "动态规划"],
+  "description": "## 回文子串\n\n给你一个字符串 `s`，请你统计并返回这个字符串中**回文子串**的数目。\n\n回文字符串是正着读和倒过来读一样的字符串。\n\n子字符串是字符串中的由连续字符组成的一个序列。\n\n具有不同开始位置或结束位置的子串，即使是由相同的字符组成，也会被视作不同的子串。",
+  "inputFormat": "一行，包含一个字符串 s，仅由小写英文字母组成。",
+  "outputFormat": "输出一个整数，表示回文子串的数目。",
+  "examples": [
+    {
+      "input": "abc",
+      "output": "3",
+      "explanation": "三个回文子串：\"a\", \"b\", \"c\"。"
+    },
+    {
+      "input": "aaa",
+      "output": "6",
+      "explanation": "六个回文子串：\"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\"。"
+    }
+  ],
+  "testCases": [
+    { "input": "abc", "output": "3" },
+    { "input": "aaa", "output": "6" },
+    { "input": "a", "output": "1" },
+    { "input": "abba", "output": "6" },
+    { "input": "abacaba", "output": "12" },
+    { "input": "racecar", "output": "10" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input().strip()\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "可以使用中心扩展法，以每个字符和每两个相邻字符为中心向两边扩展。",
+    "也可以使用动态规划，dp[i][j] 表示 s[i..j] 是否为回文串。"
+  ],
+  "solutionCode": "def solve():\n    s = input().strip()\n    count = 0\n    n = len(s)\n    for center in range(2 * n - 1):\n        left = center // 2\n        right = left + center % 2\n        while left >= 0 and right < n and s[left] == s[right]:\n            count += 1\n            left -= 1\n            right += 1\n    print(count)\n\nsolve()"
+}

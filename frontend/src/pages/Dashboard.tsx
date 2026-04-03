@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useStats, useQuestions } from '../hooks/useData'
+import { useStats, useQuestions, useExperiences } from '../hooks/useData'
 import type { Question } from '../types'
 
 // --- Tag color mapping ---
@@ -184,8 +184,8 @@ function TypeRings({ data }: { data: [string, number][] }) {
   )
 }
 
-// --- Recommendation card ---
-function RecommendCard({ q, delay }: { q: Question; delay: number }) {
+// --- Today's recommendation card (enhanced) ---
+function TodayCard({ q, index, onClick }: { q: Question; index: number; onClick?: () => void }) {
   const tagClass = (tag: string) => {
     const map: Record<string, string> = {
       Agent: 'tag-agent',
@@ -198,27 +198,49 @@ function RecommendCard({ q, delay }: { q: Question; delay: number }) {
     return map[tag] || 'tag-agent'
   }
 
+  const typeColor = TYPE_COLORS[q.type] || '#6366f1'
+
   return (
     <div
-      className="glass rounded-2xl p-5 glow animate-in hover:border-primary/30 transition-all duration-200 flex flex-col"
-      style={{ animationDelay: `${delay}ms` }}
+      className="glass rounded-2xl p-6 glow animate-in hover:border-primary/30 hover:scale-[1.01] transition-all duration-200 flex flex-col relative overflow-hidden group cursor-pointer"
+      style={{ animationDelay: `${index * 120}ms` }}
+      onClick={onClick}
     >
-      <div className="flex items-center gap-2 mb-3">
-        {q.isBigCompany && (
-          <span className="text-xs px-2 py-0.5 rounded-md bg-primary/20 text-primary-light font-medium">
-            {q.company}
-          </span>
-        )}
-        {!q.isBigCompany && (
-          <span className="text-xs px-2 py-0.5 rounded-md bg-surface-light/40 text-text-muted">
-            {q.company}
-          </span>
-        )}
-        <span className="text-xs text-text-muted">{q.type}</span>
+      {/* Subtle gradient accent at top */}
+      <div
+        className="absolute top-0 left-0 right-0 h-1 opacity-60 group-hover:opacity-100 transition-opacity"
+        style={{ background: `linear-gradient(90deg, ${typeColor}, transparent)` }}
+      />
+
+      {/* Header: company + type */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          {q.isBigCompany ? (
+            <span className="text-xs px-2.5 py-1 rounded-lg bg-primary/20 text-primary-light font-semibold border border-primary/20">
+              {q.company}
+            </span>
+          ) : (
+            <span className="text-xs px-2.5 py-1 rounded-lg bg-surface-light/40 text-text-muted">
+              {q.company}
+            </span>
+          )}
+        </div>
+        <span
+          className="text-xs px-2 py-0.5 rounded-md font-medium"
+          style={{ background: `${typeColor}20`, color: typeColor }}
+        >
+          {q.type}
+        </span>
       </div>
-      <p className="text-sm text-text leading-relaxed flex-1 line-clamp-3">{q.question}</p>
-      <div className="flex flex-wrap gap-1.5 mt-3">
-        {q.tags.slice(0, 3).map(tag => (
+
+      {/* Question text */}
+      <p className="text-sm text-text leading-relaxed flex-1 mb-4 line-clamp-4">
+        {q.question}
+      </p>
+
+      {/* Tags */}
+      <div className="flex flex-wrap gap-1.5 mt-auto">
+        {q.tags.slice(0, 4).map(tag => (
           <span key={tag} className={`text-xs px-2 py-0.5 rounded-md ${tagClass(tag)}`}>{tag}</span>
         ))}
       </div>
@@ -226,10 +248,70 @@ function RecommendCard({ q, delay }: { q: Question; delay: number }) {
   )
 }
 
+// --- Company quick entry card ---
+function CompanyQuickCard({
+  name,
+  expCount,
+  qCount,
+  isBig,
+  delay,
+  onClick,
+}: {
+  name: string
+  expCount: number
+  qCount: number
+  isBig: boolean
+  delay: number
+  onClick?: () => void
+}) {
+  // Company emoji mapping for visual interest
+  const companyEmoji: Record<string, string> = {
+    腾讯: '🟢',
+    百度: '🔵',
+    阿里: '🟠',
+    字节跳动: '🎵',
+    华为: '🔴',
+    美团: '🟡',
+    京东: '🔴',
+    小红书: '📕',
+    快手: '🎬',
+    网易: '🎮',
+  }
+  const emoji = companyEmoji[name] || '🏢'
+
+  return (
+    <div
+      className="glass rounded-xl p-4 glow animate-in hover:scale-[1.03] hover:border-primary/30 transition-all duration-200 cursor-pointer group"
+      style={{ animationDelay: `${delay}ms` }}
+      onClick={onClick}
+    >
+      <div className="flex items-center gap-3 mb-2">
+        <span className="text-2xl">{emoji}</span>
+        <span className={`text-sm font-semibold truncate ${isBig ? 'text-primary-light' : 'text-text'}`}>
+          {name}
+        </span>
+      </div>
+      <p className="text-xs text-text-muted">
+        {expCount} 条面经 · {qCount} 道题
+      </p>
+    </div>
+  )
+}
+
 // --- Main Dashboard ---
-export default function Dashboard() {
-  const { data: stats, loading: statsLoading } = useStats()
-  const { data: questions, loading: questionsLoading } = useQuestions()
+export default function Dashboard({ onNavigateToCompany, onNavigateToQuestions }: { onNavigateToCompany?: (company: string) => void; onNavigateToQuestions?: () => void }) {
+  const { data: stats, loading: statsLoading, error: statsError, retry: retryStats } = useStats()
+  const { data: questions, loading: questionsLoading, error: questionsError, retry: retryQuestions } = useQuestions()
+  const { data: experiences, loading: expLoading, error: expError, retry: retryExp } = useExperiences()
+
+  // Real experience count by company
+  const expByCompany = useMemo(() => {
+    const map: Record<string, number> = {}
+    experiences.forEach(exp => {
+      map[exp.company] = (map[exp.company] || 0) + 1
+    })
+    return map
+  }, [experiences])
 
   const today = new Date().toLocaleDateString('zh-CN', {
     year: 'numeric',
@@ -238,73 +320,159 @@ export default function Dashboard() {
     weekday: 'long',
   })
 
+  const bigCompanies = new Set(['腾讯', '百度', '阿里', '字节跳动', '华为', '美团', '京东', '小红书', '快手', '网易'])
+
   // Prepare tag distribution sorted desc
   const tagEntries = useMemo(() => {
-    if (!stats) return []
-    const order = ['Agent', 'LLM', '推荐系统', 'RAG', 'Fine-tuning', 'RLHF']
-    return order
-      .filter(k => k in stats.tagDistribution)
-      .map(k => [k, stats.tagDistribution[k]] as [string, number])
+    if (!stats?.experiences?.topTags) return []
+    return Object.entries(stats.experiences.topTags)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
   }, [stats])
 
   const tagMax = useMemo(() => tagEntries.reduce((m, [, v]) => Math.max(m, v), 1), [tagEntries])
 
   // Company top 10
   const companyTop10 = useMemo(() => {
-    if (!stats) return []
-    return Object.entries(stats.companyDistribution)
+    if (!stats?.experiences?.byCompany) return []
+    return Object.entries(stats.experiences.byCompany)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10)
   }, [stats])
 
-  // Type distribution
+  // Company top 8 for quick entry (with real experience count)
+  const companyTop8 = useMemo(() => {
+    if (!stats?.experiences?.byCompany) return []
+    const sorted = Object.entries(stats.experiences.byCompany)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+    return sorted.map(([name, qCount]) => ({
+      name,
+      qCount,
+      expCount: expByCompany[name] || 0,
+      isBig: bigCompanies.has(name),
+    }))
+  }, [stats, expByCompany])
+
+  // Type distribution (question types)
   const typeEntries = useMemo(() => {
-    if (!stats) return []
-    return Object.entries(stats.typeDistribution).sort((a, b) => b[1] - a[1])
+    if (!stats?.experiences?.byQuestionType) return []
+    return Object.entries(stats.experiences.byQuestionType).sort((a, b) => b[1] - a[1])
   }, [stats])
 
-  // Today's recommendations: 3 random big-company questions
+  // Today's recommendations: 3 random big-company questions (seeded by date for stability within a day)
   const recommendations = useMemo(() => {
     if (!questions.length) return []
     const bigQ = questions.filter(q => q.isBigCompany)
     const pool = bigQ.length >= 3 ? bigQ : questions
-    const shuffled = [...pool].sort(() => Math.random() - 0.5)
+    // Use date as seed for pseudo-random but stable within a day
+    const dateStr = new Date().toISOString().slice(0, 10)
+    const seed = dateStr.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
+    const shuffled = [...pool].sort((a, b) => {
+      const ha = (a.id.charCodeAt(0) * 31 + seed) % 1000
+      const hb = (b.id.charCodeAt(0) * 31 + seed) % 1000
+      return ha - hb
+    })
     return shuffled.slice(0, 3)
   }, [questions])
 
-  const loading = statsLoading || questionsLoading
+  const loading = statsLoading || questionsLoading || expLoading
+  const error = statsError || questionsError || expError
+  const retry = () => { retryStats(); retryQuestions(); retryExp() }
+
+  if (error) {
+    return (
+      <div className="max-w-4xl mx-auto flex flex-col items-center justify-center py-20">
+        <div className="glass rounded-2xl p-8 text-center max-w-md">
+          <p className="text-red-400 text-lg font-semibold mb-2">加载失败</p>
+          <p className="text-text-muted text-sm mb-4">{error}</p>
+          <button onClick={retry} className="px-4 py-2 rounded-lg bg-primary/20 text-primary-light hover:bg-primary/30 transition-colors text-sm font-medium">
+            重新加载
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="max-w-7xl mx-auto space-y-10">
-      {/* 1. Welcome header */}
+
+      {/* Section 1: Welcome header */}
       <section className="animate-in">
         <h1 className="text-4xl font-extrabold gradient-text leading-tight">
-          面试冲刺驾驶舱
+          面试冲刺战报
         </h1>
         <p className="mt-3 text-text-muted text-lg">
-          基于 <span className="text-primary-light font-semibold">1493</span> 道真实面经，助你拿下心仪 Offer
+          基于 <span className="text-primary-light font-semibold">{stats?.experiences?.totalQuestions ?? '...'}</span> 道真实面经题目
         </p>
         <p className="mt-1 text-sm text-text-muted/70">{today}</p>
       </section>
 
-      {/* 2. Core stats */}
+      {/* Section 2: Core stats (streamlined) */}
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[...Array(4)].map((_, i) => <SkeletonCard key={i} />)}
         </div>
       ) : stats && (
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <StatCard icon="📝" value={stats.totalQuestions} label="面经题库" delay={0} />
-          <StatCard icon="💎" value={stats.totalPremium} label="精选必刷" delay={80} />
-          <StatCard icon="🏢" value={stats.totalExperiences} label="覆盖企业面经" delay={160} />
-          <StatCard icon="⌨️" value={stats.totalLeetCode} label="LeetCode 精选" delay={240} />
+          <StatCard icon="📝" value={stats.experiences.totalQuestions} label="面经题目数" delay={0} />
+          <StatCard icon="💎" value={stats.premium.total} label="精选必刷" delay={80} />
+          <StatCard icon="🏢" value={stats.experiences.total} label="面经数量" delay={160} />
+          <StatCard icon="📊" value={Object.keys(stats.experiences.byCompany).length} label="覆盖公司数" delay={240} />
         </section>
       )}
 
-      {/* 3. Tag distribution + Company top 10 */}
+      {/* Section 3: Today's must-practice (promoted to top priority) */}
+      <section className="animate-in" style={{ animationDelay: '100ms' }}>
+        <div className="flex items-center gap-3 mb-1">
+          <h2 className="text-lg font-bold text-text">今日必练</h2>
+          <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary-light font-medium animate-pulse">
+            每日更新
+          </span>
+        </div>
+        <p className="text-xs text-text-muted mb-5">大厂高频题精选推荐 -- 今天你该练这些</p>
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[...Array(3)].map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {recommendations.map((q, i) => (
+              <TodayCard key={q.id} q={q} index={i} onClick={onNavigateToQuestions} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Section 4: Hot company quick entry */}
+      <section className="animate-in" style={{ animationDelay: '200ms' }}>
+        <h2 className="text-lg font-bold text-text mb-1">热门公司快速入口</h2>
+        <p className="text-xs text-text-muted mb-5">按面经数量排序 Top 8</p>
+        {loading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {[...Array(8)].map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {companyTop8.map((c, i) => (
+              <CompanyQuickCard
+                key={c.name}
+                name={c.name}
+                expCount={c.expCount}
+                qCount={c.qCount}
+                isBig={c.isBig}
+                delay={i * 60}
+                onClick={() => onNavigateToCompany?.(c.name)}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Section 5: Skill radar + Company top 10 (dual column) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Tag distribution */}
-        <section className="glass rounded-2xl p-6 glow animate-in" style={{ animationDelay: '100ms' }}>
+        {/* Left: Skill radar */}
+        <section className="glass rounded-2xl p-6 glow animate-in" style={{ animationDelay: '300ms' }}>
           <h2 className="text-lg font-bold text-text mb-1">技能雷达</h2>
           <p className="text-xs text-text-muted mb-5">核心技术方向题量分布</p>
           {loading ? <SkeletonBar /> : (
@@ -312,8 +480,8 @@ export default function Dashboard() {
           )}
         </section>
 
-        {/* Company top 10 */}
-        <section className="glass rounded-2xl p-6 glow animate-in" style={{ animationDelay: '200ms' }}>
+        {/* Right: Company top 10 */}
+        <section className="glass rounded-2xl p-6 glow animate-in" style={{ animationDelay: '400ms' }}>
           <h2 className="text-lg font-bold text-text mb-1">高频出题公司 Top 10</h2>
           <p className="text-xs text-text-muted mb-5">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary mr-1 align-middle" />
@@ -323,8 +491,8 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {/* 4. Type distribution */}
-      <section className="animate-in" style={{ animationDelay: '300ms' }}>
+      {/* Section 6: Type distribution */}
+      <section className="animate-in" style={{ animationDelay: '500ms' }}>
         <h2 className="text-lg font-bold text-text mb-1">题型分布</h2>
         <p className="text-xs text-text-muted mb-5">各面试题型占比一览</p>
         {loading ? (
@@ -333,23 +501,6 @@ export default function Dashboard() {
           </div>
         ) : (
           <TypeRings data={typeEntries} />
-        )}
-      </section>
-
-      {/* 5. Today's recommendations */}
-      <section className="animate-in" style={{ animationDelay: '400ms' }}>
-        <h2 className="text-lg font-bold text-text mb-1">今日推荐</h2>
-        <p className="text-xs text-text-muted mb-5">大厂高频题随机推荐，每次刷新都不同</p>
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[...Array(3)].map((_, i) => <SkeletonCard key={i} />)}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {recommendations.map((q, i) => (
-              <RecommendCard key={q.id} q={q} delay={i * 100} />
-            ))}
-          </div>
         )}
       </section>
     </div>

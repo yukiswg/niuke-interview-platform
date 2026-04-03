@@ -1,0 +1,42 @@
+{
+  "id": 74,
+  "title": "Find All Anagrams in a String",
+  "titleZh": "找到字符串中所有字母异位词",
+  "slug": "find-all-anagrams",
+  "difficulty": "Medium",
+  "topics": ["哈希表", "字符串", "滑动窗口"],
+  "description": "## 找到字符串中所有字母异位词\n\n给定两个字符串 `s` 和 `p`，找到 `s` 中所有 `p` 的**异位词**的子串，返回这些子串的起始索引。不考虑答案输出的顺序。\n\n**异位词**指由相同字母重排列形成的字符串（包括相同的字符串）。\n\n**示例 1：**\n- 输入：s = \"cbaebabacd\", p = \"abc\"\n- 输出：[0,6]\n- 解释：起始索引等于 0 的子串是 \"cba\"，它是 \"abc\" 的异位词。起始索引等于 6 的子串是 \"bac\"，它是 \"abc\" 的异位词。\n\n**示例 2：**\n- 输入：s = \"abab\", p = \"ab\"\n- 输出：[0,1,2]\n- 解释：起始索引等于 0 的子串是 \"ab\"，起始索引等于 1 的子串是 \"ba\"，起始索引等于 2 的子串是 \"ab\"。\n\n**提示：**\n- 1 <= s.length, p.length <= 3 * 10^4\n- s 和 p 仅包含小写字母",
+  "inputFormat": "第一行字符串 s。\n第二行字符串 p。",
+  "outputFormat": "一行空格分隔的整数，表示所有异位词子串的起始索引（升序）。如果没有，输出空行。",
+  "examples": [
+    {
+      "input": "cbaebabacd\nabc",
+      "output": "0 6",
+      "explanation": "子串 cba(索引0) 和 bac(索引6) 是 abc 的异位词。"
+    },
+    {
+      "input": "abab\nab",
+      "output": "0 1 2",
+      "explanation": "子串 ab(0), ba(1), ab(2) 都是 ab 的异位词。"
+    }
+  ],
+  "testCases": [
+    { "input": "cbaebabacd\nabc", "output": "0 6" },
+    { "input": "abab\nab", "output": "0 1 2" },
+    { "input": "abcdefg\nhij", "output": "" },
+    { "input": "aaa\na", "output": "0 1 2" },
+    { "input": "aaa\naa", "output": "0 1" },
+    { "input": "baa\naa", "output": "1" }
+  ],
+  "template": "import sys\n\ndef solve():\n    s = input().strip()\n    p = input().strip()\n    # 在此编写你的代码\n    \n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "使用滑动窗口，窗口大小固定为 p 的长度。",
+    "维护窗口内每个字符的计数，和 p 的字符计数比较。",
+    "可以用一个 diff 变量记录有多少个字符的计数不同，避免每次比较整个哈希表。"
+  ],
+  "solutionCode": "import sys\nfrom collections import Counter\n\ndef solve():\n    s = input().strip()\n    p = input().strip()\n    if len(p) > len(s):\n        print('')\n        return\n    p_count = Counter(p)\n    s_count = Counter(s[:len(p)])\n    result = []\n    if s_count == p_count:\n        result.append(0)\n    for i in range(len(p), len(s)):\n        s_count[s[i]] += 1\n        left_char = s[i - len(p)]\n        s_count[left_char] -= 1\n        if s_count[left_char] == 0:\n            del s_count[left_char]\n        if s_count == p_count:\n            result.append(i - len(p) + 1)\n    print(' '.join(map(str, result)) if result else '')\n\nsolve()"
+}

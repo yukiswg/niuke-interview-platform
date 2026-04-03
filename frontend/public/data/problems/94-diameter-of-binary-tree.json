@@ -1,0 +1,40 @@
+{
+  "id": 94,
+  "title": "Diameter of Binary Tree",
+  "titleZh": "二叉树的直径",
+  "slug": "diameter-of-binary-tree",
+  "difficulty": "Easy",
+  "topics": ["树", "递归"],
+  "description": "## 二叉树的直径\n\n给你一棵二叉树的根节点，返回该树的**直径**。\n\n二叉树的**直径**是指树中任意两个节点之间最长路径的**长度**。这条路径可能经过也可能不经过根节点 `root`。\n\n两节点之间路径的**长度**由它们之间边的数目表示。",
+  "inputFormat": "一行，包含空格分隔的整数，表示二叉树的层序遍历，-1 表示 null。",
+  "outputFormat": "输出一个整数，表示二叉树的直径。",
+  "examples": [
+    {
+      "input": "1 2 3 4 5",
+      "output": "3",
+      "explanation": "最长路径为 [4,2,1,3] 或 [5,2,1,3]，长度为 3。"
+    },
+    {
+      "input": "1 2",
+      "output": "1",
+      "explanation": "最长路径为 [2,1]，长度为 1。"
+    }
+  ],
+  "testCases": [
+    { "input": "1 2 3 4 5", "output": "3" },
+    { "input": "1 2", "output": "1" },
+    { "input": "1", "output": "0" },
+    { "input": "1 2 3 4 5 -1 -1 6", "output": "4" },
+    { "input": "1 -1 2 -1 3", "output": "2" }
+  ],
+  "template": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    # 在此编写你的代码\n    pass\n\nsolve()",
+  "judge": {
+    "timeLimit": 5000,
+    "orderMatters": true
+  },
+  "hints": [
+    "对每个节点，直径等于左子树深度加右子树深度。",
+    "使用递归求每个节点的深度，同时更新全局最大直径。"
+  ],
+  "solutionCode": "import sys\nfrom collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val; self.left = left; self.right = right\n\ndef build_tree(vals):\n    if not vals or vals[0] == -1: return None\n    root = TreeNode(vals[0]); q = deque([root]); i = 1\n    while q and i < len(vals):\n        node = q.popleft()\n        if i < len(vals) and vals[i] != -1:\n            node.left = TreeNode(vals[i]); q.append(node.left)\n        i += 1\n        if i < len(vals) and vals[i] != -1:\n            node.right = TreeNode(vals[i]); q.append(node.right)\n        i += 1\n    return root\n\ndef solve():\n    vals = list(map(int, input().split()))\n    root = build_tree(vals)\n    ans = 0\n    \n    def depth(node):\n        nonlocal ans\n        if not node:\n            return 0\n        l = depth(node.left)\n        r = depth(node.right)\n        ans = max(ans, l + r)\n        return max(l, r) + 1\n    \n    depth(root)\n    print(ans)\n\nsolve()"
+}
